@@ -44,7 +44,7 @@ The source documentation lives in `/docs`, written in Bahasa Indonesia:
 | [`07_DEPLOYMENT.md`](docs/07_DEPLOYMENT.md) | Deployment guide — environments, infrastructure topology, CI/CD, rollout waves, rollback |
 | [`08_TASK_INSTRUCTION.md`](docs/08_TASK_INSTRUCTION.md) | End-user SOP — step-by-step instructions per role (11 roles) |
 | [`09_RUNBOOK.md`](docs/09_RUNBOOK.md) | Operations runbook — monitoring, incident response, backup/restore, maintenance schedule |
-| [`10_PANDUAN_PENGGUNA.md`](docs/10_PANDUAN_PENGGUNA.md) | User guide — data-entry steps for every form, feature-by-feature explanation, role permission matrix, FAQ |
+| [`10_PANDUAN_PENGGUNA.md`](docs/10_PANDUAN_PENGGUNA.md) ([PDF](docs/10_PANDUAN_PENGGUNA.pdf)) | User guide — data-entry steps for every form, feature-by-feature explanation, role permission matrix, FAQ |
 
 ## Roles (RBAC)
 
