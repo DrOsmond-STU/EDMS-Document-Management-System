@@ -3,11 +3,11 @@
 
 | Item | Keterangan |
 |---|---|
-| Versi | 1.0 |
+| Versi | 1.1 (ditambah tangkapan layar) |
 | Berlaku untuk | Aplikasi EDMS versi prototipe saat ini (React + backend Postgres/Vercel atau PHP/MySQL cPanel) |
 | Pembaca | Seluruh pengguna akhir: Requester, Drafter, Reviewer, Approver, Document Controller, Ratifier, Function Head, Compliance Admin, System Administrator, Auditor, Viewer |
 
-> Dokumen ini menjelaskan **apa yang benar-benar ada di aplikasi saat ini**: setiap menu, setiap kolom isian, dan urutan klik. Untuk SOP per peran yang lebih umum (termasuk fitur roadmap), lihat [`08_TASK_INSTRUCTION.md`](08_TASK_INSTRUCTION.md).
+> Dokumen ini menjelaskan **apa yang benar-benar ada di aplikasi saat ini**: setiap menu, setiap kolom isian, dan urutan klik. Tangkapan layar memakai **data contoh (demo)**; **kotak merah** pada gambar menandai tombol atau bagian yang sedang dibahas. Untuk SOP per peran yang lebih umum (termasuk fitur roadmap), lihat [`08_TASK_INSTRUCTION.md`](08_TASK_INSTRUCTION.md).
 
 ---
 
@@ -35,6 +35,9 @@ Layar EDMS terdiri dari tiga bagian:
 | **Topbar** | Atas | Kotak **pencarian cepat**, ikon **lonceng notifikasi**, dan **pemilih pengguna/peran** (nama Anda + peran aktif). |
 | **Area kerja** | Tengah | Isi halaman yang sedang dibuka. |
 
+![Gambar 1 — Tampilan utama EDMS: sidebar (kiri), banner prototipe & topbar (atas), area kerja (tengah)](images/panduan/01-dashboard.png)
+*Gambar 1. Tampilan utama EDMS: sidebar (kiri), banner prototipe & topbar (atas), area kerja (tengah)*
+
 Di bagian paling atas bisa muncul **banner kuning "Prototipe demo"**. Banner ini hanya pengingat bahwa aplikasi masih versi prototipe; klik **✕** untuk menutupnya.
 
 ---
@@ -47,6 +50,9 @@ Jika administrator mengaktifkan password aplikasi, Anda akan melihat layar **EDM
 2. Klik **Masuk**.
 3. Jika muncul pesan *"Gagal masuk"*, periksa kembali password. Jika muncul *"Tidak dapat menghubungi server"*, periksa koneksi internet atau hubungi admin.
 
+![Gambar 2 — Layar login EDMS](images/panduan/00-login.png)
+*Gambar 2. Layar login EDMS*
+
 ### 2.2 Memilih Pengguna & Peran Aktif
 Hak akses di EDMS ditentukan oleh **peran aktif**, bukan hanya nama pengguna. Satu pengguna bisa memiliki lebih dari satu peran (mis. Rangga = Requester + Drafter).
 
@@ -55,6 +61,9 @@ Hak akses di EDMS ditentukan oleh **peran aktif**, bukan hanya nama pengguna. Sa
 3. Di bagian **Peran Aktif**, pilih peran yang akan dipakai untuk pekerjaan saat ini.
 4. Nama dan peran yang tampil di topbar kini berubah. Semua aksi Anda (membuat dokumen, mengubah status, dll.) tercatat di Audit Trail atas nama pengguna tersebut.
 
+![Gambar 3 — Menu Ganti Pengguna & Peran Aktif (klik nama di pojok kanan atas)](images/panduan/02-ganti-peran.png)
+*Gambar 3. Menu Ganti Pengguna & Peran Aktif (klik nama di pojok kanan atas)*
+
 > **Penting:** Jika tombol aksi berwarna abu-abu (tidak bisa diklik) atau muncul pesan *"Peran aktif Anda tidak berwenang…"*, artinya peran aktif Anda tidak punya hak untuk aksi itu. Ganti ke peran yang sesuai (lihat [Bagian 6](#6-matriks-hak-akses-per-peran)).
 
 ---
@@ -62,6 +71,7 @@ Hak akses di EDMS ditentukan oleh **peran aktif**, bukan hanya nama pengguna. Sa
 ## 3. Istilah & Kode Penting
 
 ### 3.1 Jenis Dokumen & Kode Jenis
+
 | Jenis Dokumen | Kode | Kegunaan umum |
 |---|---|---|
 | Kebijakan | `KBJ` | Pernyataan arah & komitmen organisasi |
@@ -88,6 +98,7 @@ Format: **`REQ-YYYY-NNN`**, mis. `REQ-2026-004`. Nomor urut diulang dari 001 set
 ```
 Draft  →  Review  →  Approval  →  Released  →  Obsolete
 ```
+
 | Status | Arti |
 |---|---|
 | **Draft** | Dokumen sedang disusun |
@@ -98,6 +109,7 @@ Draft  →  Review  →  Approval  →  Released  →  Obsolete
 
 ### 3.5 Status Validitas
 Diatur otomatis mengikuti status dokumen:
+
 | Validitas | Kapan |
 |---|---|
 | **Belum Berlaku** | Saat Draft, Review, Approval |
@@ -106,6 +118,7 @@ Diatur otomatis mengikuti status dokumen:
 | **Kadaluarsa** | Dokumen yang masa berlakunya habis (data contoh/impor) |
 
 ### 3.6 Level Klasifikasi Keamanan
+
 | Level | Penggunaan | Ikon gembok |
 |---|---|---|
 | `public` | Boleh dibaca publik | – |
@@ -127,7 +140,7 @@ Pilih level **serendah mungkin yang masih aman**. Jika ragu, gunakan `internal` 
 ## 4. Penjelasan Fitur per Menu
 
 ### 4.1 Dashboard (`Analytics → Dashboard`)
-Halaman ringkasan yang muncul pertama kali.
+Halaman ringkasan yang muncul pertama kali (lihat Gambar 1).
 - **4 kartu angka:** Total Dokumen, Penyusunan Berjalan (permintaan yang belum selesai), Mendekati Review (dokumen Released yang tanggal review-nya akan datang), Pengguna Aktif.
 - **Dokumen per Status:** jumlah dokumen di tiap status.
 - **Dokumen per Fungsi:** grafik batang jumlah dokumen tiap fungsi/departemen.
@@ -148,6 +161,12 @@ Daftar induk seluruh dokumen lintas fungsi.
 - Tombol **+ Dokumen Baru** untuk menambah dokumen (lihat [5.2](#52-membuat-dokumen-baru-langsung-di-register)).
 - Klik **judul** untuk membuka **Detail Dokumen**.
 
+![Gambar 4 — Register Dokumen — baris filter di atas tabel, tombol + Dokumen Baru di kanan atas](images/panduan/04-register-dokumen.png)
+*Gambar 4. Register Dokumen — baris filter di atas tabel, tombol + Dokumen Baru di kanan atas*
+
+![Gambar 5 — Contoh filter: Fungsi = Health, Safety & Environment dan Standar = ISO45001 → 3 dokumen ditemukan](images/panduan/05-register-filter.png)
+*Gambar 5. Contoh filter: Fungsi = Health, Safety & Environment dan Standar = ISO45001 → 3 dokumen ditemukan*
+
 ### 4.3 Detail Dokumen
 Dibuka dengan mengklik judul dokumen di Register, Papan Approval, Dashboard, atau notifikasi.
 - **Header:** judul, kode, fungsi, versi, nomor revisi, dan tombol aksi status (**Majukan ke …** atau **Nyatakan Obsolete**).
@@ -156,11 +175,17 @@ Dibuka dengan mengklik judul dokumen di Register, Papan Approval, Dashboard, ata
 - **Metadata:** Pemilik, Jenis, Tanggal Efektif, Tanggal Review, Kedaluwarsa, Dibuat, Diperbarui.
 - **Asal Penyusunan:** muncul jika dokumen terbit dari menu Tracking; tombol **Lihat Proyek Penyusunan** membawa Anda ke proyek asalnya.
 
+![Gambar 6 — Detail Dokumen berstatus Draft — tombol Majukan ke Review di kanan atas](images/panduan/07-detail-dokumen.png)
+*Gambar 6. Detail Dokumen berstatus Draft — tombol Majukan ke Review di kanan atas*
+
 ### 4.4 Papan Approval (`Document Lifecycle → Papan Approval`)
 Tampilan **Kanban** 5 kolom: Draft, Review, Approval, Released, Obsolete. Angka di pojok kolom = jumlah dokumen.
 - Tiap kartu menampilkan judul, kode, dan klasifikasi.
 - Tombol di bawah kartu (mis. **Review →**) memindahkan dokumen ke kolom berikutnya — aktif hanya jika peran Anda berwenang.
 - Cocok untuk Reviewer/Approver/Controller yang ingin melihat antrean kerja sekaligus.
+
+![Gambar 7 — Papan Approval (Kanban) — satu kolom per status](images/panduan/10-papan-approval.png)
+*Gambar 7. Papan Approval (Kanban) — satu kolom per status*
 
 ### 4.5 Tracking Penyusunan Dokumen (`Document Lifecycle → Tracking Penyusunan Dokumen`)
 Mengelola proses **pembuatan dokumen resmi melalui rapat pembahasan**, dalam 8 tahap:
@@ -179,18 +204,24 @@ Mengelola proses **pembuatan dokumen resmi melalui rapat pembahasan**, dalam 8 t
 - **Halaman daftar** menampilkan kartu tiap permintaan dengan nomor `REQ-…`, fungsi, pemohon, **progress bar**, dan tahap saat ini (*Tahap X/8*).
 - **Halaman detail** menampilkan stepper 8 tahap (✔ = selesai, biru = tahap berjalan), standar & klasifikasi, panel kerja sesuai tahap, dan kartu **Ringkasan** (Nomor, Jenis, Pemohon, Diajukan, Diperbarui, jumlah Sesi Rapat).
 
+![Gambar 8 — Daftar Tracking Penyusunan Dokumen — progress bar dan tahap tiap permintaan](images/panduan/11-tracking-daftar.png)
+*Gambar 8. Daftar Tracking Penyusunan Dokumen — progress bar dan tahap tiap permintaan*
+
 ### 4.6 Reporting & KPI (`Operasional → Reporting & KPI`)
 - Rekap jumlah dokumen **per Jenis**, **per Status**, dan **per Standar**.
 - Tombol **Ekspor CSV** mengunduh seluruh Register Dokumen menjadi file `edms-register-dokumen-YYYY-MM-DD.csv` (kolom: Kode, Judul, Jenis, Fungsi, Standar, Klasifikasi, Status, Validitas, Versi, Tanggal Efektif). File dapat dibuka di Excel/Google Sheets untuk keperluan audit.
 
+![Gambar 9 — Reporting & KPI — rekap per jenis, status, dan standar, serta tombol Ekspor CSV](images/panduan/19-reporting.png)
+*Gambar 9. Reporting & KPI — rekap per jenis, status, dan standar, serta tombol Ekspor CSV*
+
 ### 4.7 Manajemen Pengguna & Hak Akses (`Operasional → Manajemen Pengguna & Hak Akses`)
 - Tabel seluruh pengguna: Nama, Email, Fungsi, Peran, Status (Aktif/Nonaktif).
-- Khusus **System Administrator**: tombol **+ Pengguna Baru** dan tombol **Nonaktifkan/Aktifkan** per pengguna.
+- Khusus **System Administrator**: tombol **+ Pengguna Baru** dan tombol **Nonaktifkan/Aktifkan** per pengguna (lihat gambar di [5.5](#55-menambah-pengguna-baru)).
 
 ### 4.8 Master Data (`Operasional → Master Data`)
 - **Fungsi / Departemen:** daftar fungsi beserta kodenya.
 - **Daftar Standar:** daftar standar (ISO 9001, 14001, 45001, 27001, 22301, 37001, 31000, 15489, SMK3, dll.) beserta kodenya.
-- Khusus **System Administrator**: form tambah fungsi dan tambah standar. Peran lain hanya dapat melihat.
+- Khusus **System Administrator**: form tambah fungsi dan tambah standar (lihat gambar di [5.7](#57-menambah-fungsidepartemen)). Peran lain hanya dapat melihat.
 
 ### 4.9 Audit Trail (`Operasional → Audit Trail`)
 Catatan **append-only** (tidak bisa diubah/dihapus) seluruh aktivitas.
@@ -198,17 +229,26 @@ Catatan **append-only** (tidak bisa diubah/dihapus) seluruh aktivitas.
 - Filter: kotak **Cari aktor atau keterangan** dan pilihan **Aksi** (Login, Buat, Perubahan Status, Hapus, Pulihkan, Perubahan Master Data, Lihat, Ekspor).
 - Menampilkan maksimal 200 entri terbaru sesuai filter.
 
+![Gambar 10 — Audit Trail — kotak pencarian, filter Aksi, dan tabel log](images/panduan/22-audit-trail.png)
+*Gambar 10. Audit Trail — kotak pencarian, filter Aksi, dan tabel log*
+
 ### 4.10 Pusat Notifikasi (ikon lonceng)
 - Angka merah = jumlah notifikasi belum dibaca.
 - Kategori: **Menunggu Persetujuan**, **Mendekati Kedaluwarsa**, **Dokumen Dibagikan**, **Ditugaskan**.
 - Klik notifikasi untuk langsung membuka dokumen terkait (notifikasi otomatis ditandai dibaca).
 - **Tandai semua dibaca** untuk mengosongkan penanda.
 
+![Gambar 11 — Pusat Notifikasi (ikon lonceng)](images/panduan/03-notifikasi.png)
+*Gambar 11. Pusat Notifikasi (ikon lonceng)*
+
 ### 4.11 Pencarian Cepat (topbar)
 Ketik judul, kode, atau kata kunci lalu tekan **Enter** — Anda dibawa ke Register Dokumen dengan filter kata kunci sudah terisi.
 
 ### 4.12 Menu Bertanda ROADMAP
 Folder Virtual & Kategori, Records Register, Retention & Archive, Compliance Matrix, Legal Register, Register Risiko, Knowledge Base & Discovery, Asisten AI, Comment & Discussion, Integration & API, System Administration. Menu ini **belum aktif**; jika diklik hanya muncul halaman penjelasan.
+
+![Gambar 12 — Contoh halaman menu Roadmap (Asisten AI) — belum aktif](images/panduan/23-menu-roadmap.png)
+*Gambar 12. Contoh halaman menu Roadmap (Asisten AI) — belum aktif*
 
 ---
 
@@ -229,6 +269,9 @@ Keterangan simbol: **(wajib)** = harus diisi, form tidak bisa disimpan jika koso
 | **Level Klasifikasi Awal** | Pilih level keamanan (lihat 3.6) | `internal` |
 | **Alasan Kebutuhan** (wajib) | Jelaskan latar belakang, temuan audit, atau regulasi yang mendasari | `Temuan audit eksternal ISO 9001 klausul 9.1.2 — belum ada prosedur baku pengukuran kepuasan pelanggan.` |
 
+![Gambar 13 — Form Permintaan Baru yang sudah diisi](images/panduan/12-form-permintaan-baru.png)
+*Gambar 13. Form Permintaan Baru yang sudah diisi*
+
 Klik **Ajukan Permintaan**. Sistem membuat nomor `REQ-YYYY-NNN`, permintaan muncul di daftar Tracking pada tahap **1/8 — Permintaan**, dan tercatat di Audit Trail.
 
 ### 5.2 Membuat Dokumen Baru Langsung di Register
@@ -245,6 +288,9 @@ Gunakan jalur ini untuk dokumen yang **tidak memerlukan rapat pembahasan** (mis.
 | **Level Klasifikasi Awal** | Pilih level | `internal` |
 | **Kata Kunci** | Beberapa kata dipisah **koma** — memudahkan pencarian | `keluhan, layanan pelanggan, CAPA` |
 
+![Gambar 14 — Form Dokumen Baru yang sudah diisi — chip ISO9001 terpilih (biru)](images/panduan/06-form-dokumen-baru.png)
+*Gambar 14. Form Dokumen Baru yang sudah diisi — chip ISO9001 terpilih (biru)*
+
 Klik **Simpan sebagai Draft**. Hasilnya:
 - Nomor otomatis (mis. `SOP-QA-004`), status **Draft**, versi **0.1**, validitas **Belum Berlaku**.
 - **Pemilik** = nama pengguna yang sedang aktif.
@@ -258,6 +304,9 @@ Klik **Batal** untuk kembali tanpa menyimpan.
 2. Pastikan peran aktif Anda sesuai (tabel di bawah).
 3. Klik tombol **Majukan ke [status berikutnya]** (atau **Nyatakan Obsolete** untuk dokumen Released).
 4. Pada jendela **Konfirmasi Perubahan Status**, baca ringkasannya lalu klik **Konfirmasi**.
+
+![Gambar 15 — Jendela Konfirmasi Perubahan Status](images/panduan/08-konfirmasi-status.png)
+*Gambar 15. Jendela Konfirmasi Perubahan Status*
 
 **Cara 2 — dari Papan Approval:**
 1. Cari kartu dokumen di kolom statusnya.
@@ -273,11 +322,17 @@ Klik **Batal** untuk kembali tanpa menyimpan.
 
 Setiap perpindahan otomatis: menambah baris Riwayat Revisi, memperbarui validitas, dan mencatat Audit Trail. Saat **Released**: versi jadi 1.0 dan Tanggal Efektif = hari ini.
 
+![Gambar 16 — Jika peran aktif tidak berwenang (di sini: Viewer), tombol abu-abu dan muncul peringatan](images/panduan/09-peran-tidak-berwenang.png)
+*Gambar 16. Jika peran aktif tidak berwenang (di sini: Viewer), tombol abu-abu dan muncul peringatan*
+
 ### 5.4 Memproses Tracking Penyusunan (Tahap 1–8)
 **Menu:** Tracking Penyusunan Dokumen → klik kartu permintaan.
 
 **Tahap 1 — Permintaan**
 Baca **Alasan Kebutuhan**. Jika permintaan layak diproses, klik **Kirim Undangan Rapat**.
+
+![Gambar 17 — Tahap 1 — Permintaan: stepper 8 tahap, alasan kebutuhan, dan tombol Kirim Undangan Rapat](images/panduan/13-tracking-permintaan.png)
+*Gambar 17. Tahap 1 — Permintaan: stepper 8 tahap, alasan kebutuhan, dan tombol Kirim Undangan Rapat*
 
 **Tahap 2 — Undangan Rapat**
 Jadwalkan rapat bersama fungsi terkait dan reviewer (di luar aplikasi: email/kalender). Lalu klik **Mulai Sesi Rapat**.
@@ -295,8 +350,15 @@ Jadwalkan rapat bersama fungsi terkait dan reviewer (di luar aplikasi: email/kal
 | **Tanda tangan kehadiran lengkap** | Centang jika daftar hadir sudah ditandatangani seluruh peserta | ☑ |
 
 3. Klik **Simpan Sesi Rapat**. Sesi tercatat sebagai *Rapat N* dengan **tanggal hari ini** (tanggal diisi otomatis).
+
+![Gambar 18 — Form sesi rapat: anggaran, peserta, dan tiga kotak centang bukti](images/panduan/14-tracking-form-rapat.png)
+*Gambar 18. Form sesi rapat: anggaran, peserta, dan tiga kotak centang bukti*
+
 4. Ulangi untuk Rapat 2, 3, dst. bila pembahasan berlanjut.
 5. Klik **Lanjut ke Bukti Notulen** (aktif jika minimal 1 sesi sudah dicatat).
+
+![Gambar 19 — Sesi Rapat 1 tercatat — tombol Lanjut ke Bukti Notulen kini aktif](images/panduan/15-tracking-rapat-tercatat.png)
+*Gambar 19. Sesi Rapat 1 tercatat — tombol Lanjut ke Bukti Notulen kini aktif*
 
 **Tahap 4 — Bukti Notulen**
 Pastikan minimal satu sesi bertanda *Notulen lengkap*. Jika belum, tambahkan sesi rapat baru dengan **Bukti notulen** dicentang. Lalu klik **Lanjut ke Daftar Hadir & TTD**.
@@ -311,10 +373,16 @@ Pastikan minimal satu sesi bertanda *✅ TTD lengkap*. Jika belum, tambahkan ses
 2. Klik **Finalisasi & Kirim untuk Pengesahan**.
    *Jika kolom dibiarkan kosong, sistem mengisi teks bawaan "Draf final disetujui tim penyusun." — sebaiknya selalu isi konten yang sebenarnya.*
 
+![Gambar 20 — Tahap 6 — Finalisasi: mengisi Konten Final](images/panduan/16-tracking-finalisasi.png)
+*Gambar 20. Tahap 6 — Finalisasi: mengisi Konten Final*
+
 **Tahap 7 — Pengesahan** *(peran Ratifier)*
 1. Baca konten final yang ditampilkan.
 2. Verifikasi kelengkapan rapat: notulen, daftar hadir, dan tanda tangan.
 3. Klik **Pengesahan Dokumen**.
+
+![Gambar 21 — Tahap 7 — Pengesahan oleh Ratifier](images/panduan/17-tracking-pengesahan.png)
+*Gambar 21. Tahap 7 — Pengesahan oleh Ratifier*
 
 **Tahap 8 — Register Utama (otomatis)**
 Sistem langsung:
@@ -324,6 +392,9 @@ Sistem langsung:
 - Menautkan dokumen ke proyek penyusunannya.
 
 Halaman detail Tracking akan menampilkan *"Selesai — Dokumen di Register Utama"* dengan tombol **Lihat Dokumen**.
+
+![Gambar 22 — Tahap 8 selesai — dokumen telah terbit di Register Utama](images/panduan/18-tracking-selesai.png)
+*Gambar 22. Tahap 8 selesai — dokumen telah terbit di Register Utama*
 
 ### 5.5 Menambah Pengguna Baru
 **Peran:** System Administrator
@@ -337,6 +408,9 @@ Halaman detail Tracking akan menampilkan *"Selesai — Dokumen di Register Utama
 | **Peran** (minimal 1) | Klik satu/lebih chip peran; default **Viewer** | `Requester`, `Reviewer` |
 
 Klik **Tambah Pengguna**. Pengguna langsung berstatus **Aktif** dan muncul di pemilih pengguna. Peran pertama yang dipilih akan menjadi peran awal saat pengguna tersebut dipilih.
+
+![Gambar 23 — Form Pengguna Baru (peran System Administrator) — peran Requester & Reviewer terpilih](images/panduan/20-manajemen-pengguna.png)
+*Gambar 23. Form Pengguna Baru (peran System Administrator) — peran Requester & Reviewer terpilih*
 
 **Prinsip pemberian peran:** berikan peran **seminimal mungkin** sesuai tugas (*least privilege*). Hindari memberi Drafter dan Approver pada orang yang sama untuk dokumen yang sama (pemisahan tugas).
 
@@ -352,6 +426,9 @@ Klik **Tambah Pengguna**. Pengguna langsung berstatus **Aktif** dan muncul di pe
 1. Ketik nama pada kolom **Nama fungsi/departemen baru**, mis. `Corporate Secretary`.
 2. Klik tombol **+**.
 3. Kode fungsi dibuat otomatis dari nama (huruf kecil, spasi → tanda hubung), mis. `corporate-secretary`, dan akan dipakai **dalam huruf besar** di nomor dokumen (`SOP-CORPORATE-SECRETARY-001`).
+
+![Gambar 24 — Master Data — form tambah Fungsi/Departemen (kiri) dan tambah Standar (kanan)](images/panduan/21-master-data.png)
+*Gambar 24. Master Data — form tambah Fungsi/Departemen (kiri) dan tambah Standar (kanan)*
 
 > **Tips:** Karena kode diambil dari nama, gunakan nama yang **singkat** dan pastikan ejaannya benar sebelum menyimpan — fungsi yang sudah dibuat belum bisa diubah atau dihapus di versi ini.
 
