@@ -1,548 +1,1015 @@
-# 10. Panduan Pengguna — Penginputan Data & Penjelasan Fitur
-## Enterprise Document Management System (EDMS)
+# 10. Panduan Pengguna DoGO / EDMS v2
+## Cara Akses, Penjelasan Fitur & Panduan Penginputan Data
 
 | Item | Keterangan |
 |---|---|
-| Versi | 1.1 (ditambah tangkapan layar) |
-| Berlaku untuk | Aplikasi EDMS versi prototipe saat ini (React + backend Postgres/Vercel atau PHP/MySQL cPanel) |
-| Pembaca | Seluruh pengguna akhir: Requester, Drafter, Reviewer, Approver, Document Controller, Ratifier, Function Head, Compliance Admin, System Administrator, Auditor, Viewer |
+| Versi panduan | 2.0 (Desember 2026) |
+| Berlaku untuk | **EDMS v2 (DoGO — Document Governance)** berbasis Laravel, terpasang di **https://edmsv2.semestateknologiutama.com** |
+| Pembaca | Seluruh pengguna: Requester, Document Drafter, Reviewer, Approver, Document Controller, Ratifier, Function/Department Head, Compliance & Risk Admin, System Administrator, Auditor, Viewer |
+| Isi | Cara masuk, penjelasan setiap menu, langkah input data per formulir, matriks hak akses, skenario kerja, dan FAQ |
 
-> Dokumen ini menjelaskan **apa yang benar-benar ada di aplikasi saat ini**: setiap menu, setiap kolom isian, dan urutan klik. Tangkapan layar memakai **data contoh (demo)**; **kotak merah** pada gambar menandai tombol atau bagian yang sedang dibahas. Untuk SOP per peran yang lebih umum (termasuk fitur roadmap), lihat [`08_TASK_INSTRUCTION.md`](08_TASK_INSTRUCTION.md).
+> **Tentang tangkapan layar.** Semua gambar diambil dari aplikasi versi yang sama dengan **data contoh (demo)**: nama perusahaan *PT Contoh Industri Nusantara*, nama pengguna, dan isi dokumen dalam gambar **fiktif**. **Kotak merah** pada gambar menandai bagian yang sedang dibahas. Menu yang tidak sesuai peran (hak akses) akun Anda tampil **abu-abu dan tidak bisa diklik**.
 
 ---
 
 ## Daftar Isi
 
-1. [Mengenal Tampilan EDMS](#1-mengenal-tampilan-edms)
-2. [Masuk & Memilih Pengguna/Peran](#2-masuk--memilih-penggunaperan)
-3. [Istilah & Kode Penting](#3-istilah--kode-penting)
+1. [Cara Mengakses Aplikasi](#1-cara-mengakses-aplikasi)
+2. [Mengenal Tampilan](#2-mengenal-tampilan)
+3. [Istilah, Status & Kode Penting](#3-istilah-status--kode-penting)
 4. [Penjelasan Fitur per Menu](#4-penjelasan-fitur-per-menu)
 5. [Panduan Penginputan (Langkah demi Langkah)](#5-panduan-penginputan-langkah-demi-langkah)
 6. [Matriks Hak Akses per Peran](#6-matriks-hak-akses-per-peran)
 7. [Skenario Lengkap: Dari Permintaan sampai Dokumen Resmi](#7-skenario-lengkap-dari-permintaan-sampai-dokumen-resmi)
-8. [Batasan Versi Saat Ini & Tips](#8-batasan-versi-saat-ini--tips)
+8. [Tips, Aturan Penting & Batasan](#8-tips-aturan-penting--batasan)
 9. [Tanya Jawab (FAQ)](#9-tanya-jawab-faq)
 
 ---
 
-## 1. Mengenal Tampilan EDMS
+## 1. Cara Mengakses Aplikasi
 
-Layar EDMS terdiri dari tiga bagian:
+### 1.1 Alamat aplikasi
 
-| Bagian | Letak | Isi |
-|---|---|---|
-| **Sidebar (menu)** | Kiri | Daftar menu dikelompokkan per domain: Analytics, Document Repository, Document Lifecycle, Records Management, Governance & Compliance, Search & AI, Collaboration, Operasional. Menu bertanda **ROADMAP** belum aktif. |
-| **Topbar** | Atas | Kotak **pencarian cepat**, ikon **lonceng notifikasi**, dan **pemilih pengguna/peran** (nama Anda + peran aktif). |
-| **Area kerja** | Tengah | Isi halaman yang sedang dibuka. |
-
-![Gambar 1 — Tampilan utama EDMS: sidebar (kiri), banner prototipe & topbar (atas), area kerja (tengah)](images/panduan/01-dashboard.png)
-*Gambar 1. Tampilan utama EDMS: sidebar (kiri), banner prototipe & topbar (atas), area kerja (tengah)*
-
-Di bagian paling atas bisa muncul **banner kuning "Prototipe demo"**. Banner ini hanya pengingat bahwa aplikasi masih versi prototipe; klik **✕** untuk menutupnya.
-
----
-
-## 2. Masuk & Memilih Pengguna/Peran
-
-### 2.1 Login (jika diaktifkan)
-Jika administrator mengaktifkan password aplikasi, Anda akan melihat layar **EDMS — Masuk**.
-1. Ketik password yang diberikan administrator pada kolom **Password**.
-2. Klik **Masuk**.
-3. Jika muncul pesan *"Gagal masuk"*, periksa kembali password. Jika muncul *"Tidak dapat menghubungi server"*, periksa koneksi internet atau hubungi admin.
-
-![Gambar 2 — Layar login EDMS](images/panduan/00-login.png)
-*Gambar 2. Layar login EDMS*
-
-### 2.2 Memilih Pengguna & Peran Aktif
-Hak akses di EDMS ditentukan oleh **peran aktif**, bukan hanya nama pengguna. Satu pengguna bisa memiliki lebih dari satu peran (mis. Rangga = Requester + Drafter).
-
-1. Klik **nama Anda** di pojok kanan atas.
-2. Di bagian **Ganti Pengguna**, pilih nama Anda (hanya pengguna berstatus *Aktif* yang muncul).
-3. Di bagian **Peran Aktif**, pilih peran yang akan dipakai untuk pekerjaan saat ini.
-4. Nama dan peran yang tampil di topbar kini berubah. Semua aksi Anda (membuat dokumen, mengubah status, dll.) tercatat di Audit Trail atas nama pengguna tersebut.
-
-![Gambar 3 — Menu Ganti Pengguna & Peran Aktif (klik nama di pojok kanan atas)](images/panduan/02-ganti-peran.png)
-*Gambar 3. Menu Ganti Pengguna & Peran Aktif (klik nama di pojok kanan atas)*
-
-> **Penting:** Jika tombol aksi berwarna abu-abu (tidak bisa diklik) atau muncul pesan *"Peran aktif Anda tidak berwenang…"*, artinya peran aktif Anda tidak punya hak untuk aksi itu. Ganti ke peran yang sesuai (lihat [Bagian 6](#6-matriks-hak-akses-per-peran)).
-
----
-
-## 3. Istilah & Kode Penting
-
-### 3.1 Jenis Dokumen & Kode Jenis
-
-| Jenis Dokumen | Kode | Kegunaan umum |
-|---|---|---|
-| Kebijakan | `KBJ` | Pernyataan arah & komitmen organisasi |
-| Manual | `MAN` | Pedoman sistem manajemen secara menyeluruh |
-| SOP | `SOP` | Prosedur standar lintas aktivitas |
-| Work Instruction | `WI` | Instruksi kerja rinci untuk satu tugas |
-| Formulir | `FRM` | Template isian/rekaman |
-
-### 3.2 Penomoran Dokumen Otomatis
-Nomor dokumen dibuat **otomatis oleh sistem** — Anda tidak perlu (dan tidak bisa) mengetiknya sendiri.
-
-Format: **`JENIS-FUNGSI-NNN`**
-
-Contoh: `SOP-QA-003` = SOP ke-3 milik fungsi Quality Assurance; `WI-HSSE-001` = Work Instruction pertama milik HSSE.
-
-- `JENIS` = kode jenis dokumen (tabel 3.1)
-- `FUNGSI` = kode fungsi/departemen (huruf besar), mis. `QA`, `HSSE`, `INFOSEC`, `HC`, `LEGAL`, `FINANCE`, `PROCUREMENT`, `IT`, `ENGINEERING`, `OPS`
-- `NNN` = nomor urut 3 digit, lanjut dari nomor terbesar yang sudah ada untuk kombinasi jenis + fungsi yang sama
-
-### 3.3 Nomor Permintaan Penyusunan
-Format: **`REQ-YYYY-NNN`**, mis. `REQ-2026-004`. Nomor urut diulang dari 001 setiap tahun.
-
-### 3.4 Status Dokumen (Siklus Hidup)
-```
-Draft  →  Review  →  Approval  →  Released  →  Obsolete
-```
-
-| Status | Arti |
+| Item | Keterangan |
 |---|---|
-| **Draft** | Dokumen sedang disusun |
-| **Review** | Sedang ditinjau Reviewer |
-| **Approval** | Menunggu persetujuan Approver |
-| **Released** | Dokumen resmi & berlaku |
-| **Obsolete** | Dokumen sudah tidak dipakai/digantikan |
+| Alamat (link) | **https://edmsv2.semestateknologiutama.com** |
+| Perangkat | Komputer/laptop dengan browser terbaru (Chrome, Edge, Firefox, Safari). Tampilan juga bisa dibuka di tablet. |
+| Koneksi | Internet. Sesi masuk tersimpan di browser sampai Anda menekan **Keluar**. |
 
-### 3.5 Status Validitas
-Diatur otomatis mengikuti status dokumen:
+### 1.2 Akun pengguna (email & password)
+
+DoGO **tidak punya akun bersama atau akun demo bawaan**. Setiap orang punya akun sendiri: **email kantor + password pribadi**. Hak aksesnya mengikuti peran yang diberikan.
+
+| Situasi | Yang harus dilakukan |
+|---|---|
+| **Anda pengguna biasa** dan belum punya akun | Minta ke **System Administrator** perusahaan. Admin membuat akun di menu **Manajemen Pengguna & Hak Akses**, lalu memberi Anda **email + password sementara**. |
+| **Anda admin pertama** di instalasi baru (belum ada akun sama sekali) | Akun admin pertama dibuat oleh pengelola server lewat perintah: `php artisan edms:create-user "Nama Lengkap" email@perusahaan.com --roles=sysadmin --function=it`. Password acak ditampilkan **sekali**. Setelah itu, semua akun lain dibuat lewat menu aplikasi. |
+| Lupa password | Tidak ada tombol "lupa password" mandiri. Hubungi System Administrator untuk **Reset password**; Anda akan mendapat password sementara baru. |
+
+### 1.3 Masuk (login)
+
+1. Buka **https://edmsv2.semestateknologiutama.com**. Halaman **Masuk ke DoGO** tampil.
+2. Isi **Email** dan **Password**.
+3. Klik **Masuk**.
+
+![Gambar 1 — Halaman masuk. Isi email dan password yang diberikan administrator.](images/panduan/01-login.png)
+*Gambar 1. Halaman masuk. Isi email dan password yang diberikan administrator.*
+
+
+**Pesan yang mungkin muncul:**
+
+| Pesan | Arti & solusi |
+|---|---|
+| *Email atau password salah.* | Periksa ejaan email dan huruf besar/kecil password. |
+| *Akun dikunci sementara karena terlalu banyak percobaan gagal.* | Setelah **5 kali** salah password, akun dikunci **15 menit**. Tunggu, atau minta admin mereset password. |
+| *Akun Anda nonaktif. Hubungi administrator.* | Akun dinonaktifkan admin (misalnya karena mutasi atau keluar). |
+| Layar *Lisensi tidak aktif atau sudah kedaluwarsa* | Lisensi aplikasi perlu diperpanjang. Hubungi penyedia layanan. Ini bukan masalah akun Anda. |
+
+### 1.4 Wajib ganti password saat pertama kali masuk
+
+Akun baru dan akun yang baru di-reset memakai **password sementara**. Begitu masuk, Anda langsung diarahkan ke layar **Wajib Ganti Password**, dan menu lain belum bisa dibuka sampai password diganti.
+
+1. Isi **Password saat ini** dengan password sementara dari admin.
+2. Isi **Password baru**: minimal **8 karakter** dan harus mengandung **huruf dan angka**.
+3. Ulangi password baru, lalu klik **Simpan & Lanjutkan**.
+
+![Gambar 2 — Layar wajib ganti password untuk akun yang baru dibuat atau baru di-reset.](images/panduan/02-ganti-password-awal.png)
+*Gambar 2. Layar wajib ganti password untuk akun yang baru dibuat atau baru di-reset.*
+
+
+### 1.5 Mengganti password sendiri & keluar
+
+Kapan saja, klik **nama Anda** di pojok kanan atas. Menu ini berisi:
+
+- **Ganti Password**: form kecil berisi password saat ini, password baru, dan ulangi password baru. Klik **Simpan Password Baru**.
+- **Keluar**: mengakhiri sesi. Selalu keluar bila memakai komputer bersama.
+
+![Gambar 3 — Menu pengguna di pojok kanan atas: Ganti Password dan Keluar.](images/panduan/05-menu-pengguna.png)
+*Gambar 3. Menu pengguna di pojok kanan atas: Ganti Password dan Keluar.*
+
+
+![Gambar 4 — Form Ganti Password dari menu pengguna.](images/panduan/06-ganti-password-menu.png)
+*Gambar 4. Form Ganti Password dari menu pengguna.*
+
+
+---
+
+## 2. Mengenal Tampilan
+
+Layar DoGO terdiri dari tiga bagian:
+
+1. **Sidebar (kiri)** berisi menu yang dikelompokkan per area kerja. Menu yang boleh Anda akses tampil terang dan bisa diklik; menu di luar hak akses Anda tampil **abu-abu** (arahkan kursor untuk melihat keterangan *Anda tidak berwenang mengakses ini*). Nama dan peran Anda serta tombol **Keluar** ada di bagian bawah.
+2. **Topbar (atas)** berisi:
+   - *breadcrumb* (lokasi halaman);
+   - kotak **Cari dokumen, kode, kata kunci…**;
+   - tombol **Bantuan** (?);
+   - lonceng **Pusat Notifikasi**;
+   - menu pengguna.
+3. **Area kerja (tengah)**: isi halaman yang sedang dibuka.
+
+![Gambar 5 — Tampilan utama: sidebar menu di kiri, topbar di atas, area kerja di tengah (contoh: Dashboard).](images/panduan/03-dashboard.png)
+*Gambar 5. Tampilan utama: sidebar menu di kiri, topbar di atas, area kerja di tengah (contoh: Dashboard).*
+
+
+**Kelompok menu di sidebar:**
+
+| Kelompok | Menu |
+|---|---|
+| Analytics | Dashboard |
+| Document Repository | Register Dokumen; Folder Virtual & Kategori |
+| Document Lifecycle | Papan Approval; Tracking Penyusunan Dokumen |
+| Records Management | Records Register; Retention & Archive |
+| Governance & Compliance | Compliance Matrix; Legal Register; Register Risiko |
+| Audit & Review | Audit Internal; Audit Eksternal; Register Temuan & CAPA; Tinjauan Manajemen |
+| Search & AI | Knowledge Base & Discovery; Asisten AI |
+| Collaboration | Comment & Discussion |
+| Operasional | Reporting & KPI; Manajemen Pengguna & Hak Akses; Master Data; Pengaturan Perusahaan; Pengaturan Penomoran Dokumen; Integration & API; System Administration; Audit Trail |
+
+![Gambar 6 — Sidebar akun Document Controller: sebagian besar menu aktif.](images/panduan/04-sidebar.png)
+*Gambar 6. Sidebar akun Document Controller: sebagian besar menu aktif.*
+
+
+![Gambar 7 — Tampilan akun Requester: menu di luar hak aksesnya tampil abu-abu.](images/panduan/42-sidebar-requester.png)
+*Gambar 7. Tampilan akun Requester: menu di luar hak aksesnya tampil abu-abu.*
+
+
+**Pusat Notifikasi (ikon lonceng).** Angka merah menunjukkan notifikasi yang belum dibaca. Contohnya:
+
+- dokumen yang perlu Anda tindak lanjuti;
+- Anda disebut (@nama) dalam diskusi;
+- penugasan penyusunan;
+- temuan baru.
+
+Klik notifikasi untuk langsung membuka halamannya, atau **Tandai semua dibaca**.
+
+![Gambar 8 — Pusat Notifikasi.](images/panduan/07-notifikasi.png)
+*Gambar 8. Pusat Notifikasi.*
+
+
+---
+
+## 3. Istilah, Status & Kode Penting
+
+### 3.1 Status dokumen (siklus hidup)
+
+Alur resmi dokumen terkontrol hanya bisa maju **satu tahap setiap kali**, dan tiap tahap hanya bisa didorong oleh peran yang berwenang:
+
+**Draft → Review → Approval → Released → Obsolete**
+
+| Status | Arti | Yang berhak mendorong ke tahap berikutnya |
+|---|---|---|
+| **Draft** | Sedang disusun | Document Drafter atau Document Controller (ke Review) |
+| **Review** | Sedang ditinjau | Reviewer atau Document Controller (ke Approval) |
+| **Approval** | Menunggu persetujuan | Approver atau Document Controller (ke Released) |
+| **Released** | Resmi berlaku | Ratifier atau Document Controller (ke Obsolete) |
+| **Obsolete** | Usang/digantikan | (akhir alur) |
+
+Di luar alur resmi ada **tindakan pengecualian**. Tindakan ini hanya bisa dilakukan oleh Document Controller atau System Administrator, dan **wajib disertai alasan minimal 10 karakter** yang tercatat permanen di Audit Trail:
+
+| Tindakan | Dari status | Menjadi |
+|---|---|---|
+| **Bekukan** | Released | Dibekukan (sementara tidak berlaku) |
+| **Cairkan** | Dibekukan | Released kembali |
+| **Cabut** | Released / Dibekukan | Dicabut |
+| **Batalkan** | Draft / Review / Approval | Dibatalkan |
+| **Tandai Digantikan** | Released | Obsolete. Wajib mengisi **kode dokumen pengganti**. |
+
+### 3.2 Validitas
 
 | Validitas | Kapan |
 |---|---|
-| **Belum Berlaku** | Saat Draft, Review, Approval |
-| **Berlaku** | Saat Released |
-| **Tidak Berlaku** | Saat Obsolete |
-| **Kadaluarsa** | Dokumen yang masa berlakunya habis (data contoh/impor) |
+| **Belum Berlaku** | Draft, Review, Approval |
+| **Berlaku** | Released. Tanggal berlaku terisi otomatis dan tanggal **tinjau ulang = 1 tahun** kemudian. |
+| **Tidak Berlaku** | Obsolete, Dibekukan, Dicabut, Dibatalkan |
 
-### 3.6 Level Klasifikasi Keamanan
+### 3.3 Klasifikasi keamanan dokumen
 
-| Level | Penggunaan | Ikon gembok |
+Ada enam tingkat, dari paling terbuka ke paling tertutup: **Public → Internal → Restricted → Confidential → Secret → Top Secret**.
+
+Setiap peran punya **batas izin (clearance)**. Dokumen di atas batas izin Anda **tidak tampil** di daftar maupun pencarian. Aturan tambahan:
+
+- Untuk dokumen milik **fungsi/departemen Anda sendiri**, izin naik **satu tingkat** (maksimal Secret).
+- Pemilik atau pembuat dokumen selalu bisa melihat dokumennya sendiri.
+
+| Peran | Izin klasifikasi tertinggi |
+|---|---|
+| Viewer, Requester, System Administrator | Internal |
+| Document Drafter, Reviewer, Function Head | Restricted |
+| Approver, Compliance & Risk Admin | Confidential |
+| Document Controller, Auditor | Secret |
+| Ratifier | Top Secret |
+
+### 3.4 Penomoran dokumen otomatis
+
+Nomor dokumen dibuat **otomatis** saat dokumen disimpan. Anda tidak perlu mengetiknya. Format bawaannya adalah **JENIS-FUNGSI-NNN**:
+
+| Jenis | Kode | Contoh |
 |---|---|---|
-| `public` | Boleh dibaca publik | – |
-| `internal` | Hanya untuk internal organisasi (default) | – |
-| `restricted` | Terbatas pada fungsi/kelompok tertentu | 🔒 |
-| `confidential` | Rahasia | 🔒 |
-| `secret` | Sangat rahasia | 🔒 |
-| `top_secret` | Paling rahasia | 🔒 |
+| Kebijakan | KBJ | KBJ-QA-001 |
+| Manual | MAN | MAN-QA-001 |
+| SOP | SOP | SOP-HSSE-001 |
+| Work Instruction | WI | WI-HSSE-001 |
+| Formulir | FRM | FRM-QA-001 |
 
-Pilih level **serendah mungkin yang masih aman**. Jika ragu, gunakan `internal` lalu konsultasikan dengan Document Controller.
+Format bisa diubah admin di **Pengaturan Penomoran Dokumen** (lihat 4.21).
 
-### 3.7 Versi & Revisi
-- Dokumen baru dimulai dari **versi 0.1, Revisi 0**.
-- Saat dokumen dirilis (Released), versi menjadi **1.0**, nomor revisi bertambah 1, dan **Tanggal Efektif** terisi tanggal hari itu.
-- Setiap perubahan status otomatis menambah satu baris di **Riwayat Revisi**.
+### 3.5 Kode fungsi & standar bawaan
+
+| Kode fungsi | Nama | Kode standar | Nama |
+|---|---|---|---|
+| qa | Quality Assurance | ISO9001 | ISO 9001 — Mutu |
+| hsse | Health, Safety & Environment | ISO14001 | ISO 14001 — Lingkungan |
+| infosec | Information Security | ISO45001 | ISO 45001 — K3 |
+| hc | Human Capital | ISO27001 | ISO/IEC 27001 — Keamanan Informasi |
+| legal | Legal & Compliance | ISO22301 | ISO 22301 — Kelangsungan Bisnis |
+| finance | Finance | ISO37001 | ISO 37001 — Anti Penyuapan |
+| procurement | Procurement | ISO31000 | ISO 31000 — Manajemen Risiko |
+| it | Information Technology | ISO15489 | ISO 15489 — Manajemen Rekaman |
+| engineering | Engineering | SMK3 | SMK3 (PP 50/2012) |
+| ops | Operations | | |
+
+Daftar ini bisa ditambah atau diubah di **Master Data**.
+
+### 3.6 Level risiko
+
+Skor risiko = **Likelihood (1–5) × Impact (1–5)**:
+
+| Skor | Level |
+|---|---|
+| 1–5 | Rendah |
+| 6–11 | Sedang |
+| 12–19 | Tinggi |
+| 20–25 | Ekstrem |
 
 ---
 
 ## 4. Penjelasan Fitur per Menu
 
-### 4.1 Dashboard (`Analytics → Dashboard`)
-Halaman ringkasan yang muncul pertama kali (lihat Gambar 1).
-- **4 kartu angka:** Total Dokumen, Penyusunan Berjalan (permintaan yang belum selesai), Mendekati Review (dokumen Released yang tanggal review-nya akan datang), Pengguna Aktif.
-- **Dokumen per Status:** jumlah dokumen di tiap status.
-- **Dokumen per Fungsi:** grafik batang jumlah dokumen tiap fungsi/departemen.
-- **Aktivitas Terbaru:** 6 kejadian terakhir dari Audit Trail (klik *Lihat semua* untuk membuka Audit Trail).
-- **Dokumen Mendekati Review:** 5 dokumen terdekat jadwal review-nya; klik judul untuk membuka detail.
+### 4.1 Dashboard
 
-### 4.2 Register Dokumen (`Document Repository → Register Dokumen`)
-Daftar induk seluruh dokumen lintas fungsi.
-- **Kolom tabel:** Kode, Judul, Fungsi, Standar, Klasifikasi, Status, Validitas, Versi.
-- **6 filter** yang dapat dikombinasikan:
-  1. **Cari kata kunci** — mencari di judul, kode, dan kata kunci dokumen
-  2. **Status**
-  3. **Fungsi**
-  4. **Jenis**
-  5. **Standar**
-  6. **Klasifikasi**
-- Judul halaman menampilkan *"X dari Y dokumen"* sesuai filter.
-- Tombol **+ Dokumen Baru** untuk menambah dokumen (lihat [5.2](#52-membuat-dokumen-baru-langsung-di-register)).
-- Klik **judul** untuk membuka **Detail Dokumen**.
+Ringkasan kondisi dokumen saat masuk:
 
-![Gambar 4 — Register Dokumen — baris filter di atas tabel, tombol + Dokumen Baru di kanan atas](images/panduan/04-register-dokumen.png)
-*Gambar 4. Register Dokumen — baris filter di atas tabel, tombol + Dokumen Baru di kanan atas*
+- **Kartu angka**: Total Dokumen, Released, Menunggu Proses, **Perlu Tindakan Saya**, Tinjauan Lewat Tempo, dan Tinjauan ≤30 Hari.
+- **Grafik**: dokumen per status, per klasifikasi, per jenis, dan tren dokumen dibuat selama 6 bulan terakhir.
 
-![Gambar 5 — Contoh filter: Fungsi = Health, Safety & Environment dan Standar = ISO45001 → 3 dokumen ditemukan](images/panduan/05-register-filter.png)
-*Gambar 5. Contoh filter: Fungsi = Health, Safety & Environment dan Standar = ISO45001 → 3 dokumen ditemukan*
+Mulailah hari kerja dari kartu **Perlu Tindakan Saya**.
+
+### 4.2 Register Dokumen
+
+Daftar induk seluruh dokumen terkontrol yang boleh Anda lihat. Kolomnya:
+
+- Kode, Judul, Fungsi, Standar;
+- Klasifikasi, Status, Validitas;
+- Versi dan jumlah Berkas.
+
+Gunakan **filter** status, fungsi, jenis, standar, dan klasifikasi, atau kotak cari. Klik baris untuk membuka detail. Tombol **Dokumen Baru** hanya tampil untuk Document Drafter dan Document Controller.
+
+![Gambar 9 — Register Dokumen dengan filter dan daftar dokumen.](images/panduan/08-register-dokumen.png)
+*Gambar 9. Register Dokumen dengan filter dan daftar dokumen.*
+
+
+![Gambar 10 — Register Dokumen dilihat oleh Viewer: hanya dokumen Released sesuai izin, tanpa tombol Dokumen Baru.](images/panduan/43-viewer-register.png)
+*Gambar 10. Register Dokumen dilihat oleh Viewer: hanya dokumen Released sesuai izin, tanpa tombol Dokumen Baru.*
+
 
 ### 4.3 Detail Dokumen
-Dibuka dengan mengklik judul dokumen di Register, Papan Approval, Dashboard, atau notifikasi.
-- **Header:** judul, kode, fungsi, versi, nomor revisi, dan tombol aksi status (**Majukan ke …** atau **Nyatakan Obsolete**).
-- **Kartu Konten:** badge status, validitas, klasifikasi, standar terkait, isi dokumen, dan kata kunci (`#kata`).
-- **Riwayat Revisi:** setiap revisi dengan versi, status, catatan, editor, dan tanggal.
-- **Metadata:** Pemilik, Jenis, Tanggal Efektif, Tanggal Review, Kedaluwarsa, Dibuat, Diperbarui.
-- **Asal Penyusunan:** muncul jika dokumen terbit dari menu Tracking; tombol **Lihat Proyek Penyusunan** membawa Anda ke proyek asalnya.
 
-![Gambar 6 — Detail Dokumen berstatus Draft — tombol Majukan ke Review di kanan atas](images/panduan/07-detail-dokumen.png)
-*Gambar 6. Detail Dokumen berstatus Draft — tombol Majukan ke Review di kanan atas*
+Halaman detail berisi:
 
-### 4.4 Papan Approval (`Document Lifecycle → Papan Approval`)
-Tampilan **Kanban** 5 kolom: Draft, Review, Approval, Released, Obsolete. Angka di pojok kolom = jumlah dokumen.
-- Tiap kartu menampilkan judul, kode, dan klasifikasi.
-- Tombol di bawah kartu (mis. **Review →**) memindahkan dokumen ke kolom berikutnya — aktif hanya jika peran Anda berwenang.
-- Cocok untuk Reviewer/Approver/Controller yang ingin melihat antrean kerja sekaligus.
+- **Identitas**: kode, judul, status, validitas, standar, fungsi, klasifikasi, versi/revisi, pemilik, tanggal berlaku, dan tanggal tinjau ulang.
+- **Tombol alur**: misalnya **Dorong ke: review**. Tombol ini hanya tampil bila peran Anda berwenang.
+- **Tombol pengecualian**: Bekukan, Cabut, Batalkan, dan Tandai Digantikan (khusus Document Controller/System Administrator).
+- **Berkas Dokumen**:
+  - Unggah berkas (PDF, Word, Excel, PowerPoint, atau gambar; maksimal 25 MB).
+  - **Lihat** menampilkan salinan bertanda air *UNCONTROLLED COPY*.
+  - **Unduh** berkas asli hanya untuk Document Controller.
+  - Ikon perisai memverifikasi *checksum* (keaslian berkas).
+- **Dokumen Terkait**: dokumen lain dengan standar atau fungsi yang sama, disarankan otomatis.
+- **Diskusi**: komentar berutas dengan @mention, balasan, dan **Tandai selesai**.
 
-![Gambar 7 — Papan Approval (Kanban) — satu kolom per status](images/panduan/10-papan-approval.png)
-*Gambar 7. Papan Approval (Kanban) — satu kolom per status*
+![Gambar 11 — Detail dokumen Released beserta tombol alur dan tindakan pengecualian.](images/panduan/10-detail-dokumen.png)
+*Gambar 11. Detail dokumen Released beserta tombol alur dan tindakan pengecualian.*
 
-### 4.5 Tracking Penyusunan Dokumen (`Document Lifecycle → Tracking Penyusunan Dokumen`)
-Mengelola proses **pembuatan dokumen resmi melalui rapat pembahasan**, dalam 8 tahap:
 
-| # | Tahap | Yang dilakukan | Syarat lanjut |
-|---|---|---|---|
-| 1 | **Permintaan** | Requester mengajukan kebutuhan dokumen | – |
-| 2 | **Undangan Rapat** | Drafter menjadwalkan rapat pembahasan | – |
-| 3 | **Rapat Pembahasan** | Mencatat sesi rapat (anggaran, peserta, bukti) | Minimal **1 sesi rapat** tercatat |
-| 4 | **Bukti Notulen** | Memastikan notulen ada | Minimal 1 sesi dengan **Bukti notulen** dicentang |
-| 5 | **Daftar Hadir & TTD** | Memastikan tanda tangan kehadiran | Minimal 1 sesi dengan **Tanda tangan kehadiran lengkap** dicentang |
-| 6 | **Finalisasi** | Menulis konten final dokumen | – |
-| 7 | **Pengesahan** | Ratifier memverifikasi & mengesahkan | – |
-| 8 | **Register Utama** | Dokumen otomatis terbit di Register sebagai **Released v1.0** dengan nomor otomatis | Selesai |
+![Gambar 12 — Bagian Berkas Dokumen: daftar berkas (verifikasi, lihat, unduh, hapus) dan tombol Unggah.](images/panduan/11-berkas-dokumen.png)
+*Gambar 12. Bagian Berkas Dokumen: daftar berkas (verifikasi, lihat, unduh, hapus) dan tombol Unggah.*
 
-- **Halaman daftar** menampilkan kartu tiap permintaan dengan nomor `REQ-…`, fungsi, pemohon, **progress bar**, dan tahap saat ini (*Tahap X/8*).
-- **Halaman detail** menampilkan stepper 8 tahap (✔ = selesai, biru = tahap berjalan), standar & klasifikasi, panel kerja sesuai tahap, dan kartu **Ringkasan** (Nomor, Jenis, Pemohon, Diajukan, Diperbarui, jumlah Sesi Rapat).
 
-![Gambar 8 — Daftar Tracking Penyusunan Dokumen — progress bar dan tahap tiap permintaan](images/panduan/11-tracking-daftar.png)
-*Gambar 8. Daftar Tracking Penyusunan Dokumen — progress bar dan tahap tiap permintaan*
+### 4.4 Folder Virtual & Kategori
 
-### 4.6 Reporting & KPI (`Operasional → Reporting & KPI`)
-- Rekap jumlah dokumen **per Jenis**, **per Status**, dan **per Standar**.
-- Tombol **Ekspor CSV** mengunduh seluruh Register Dokumen menjadi file `edms-register-dokumen-YYYY-MM-DD.csv` (kolom: Kode, Judul, Jenis, Fungsi, Standar, Klasifikasi, Status, Validitas, Versi, Tanggal Efektif). File dapat dibuka di Excel/Google Sheets untuk keperluan audit.
+Untuk mengelompokkan dokumen sesuai kebutuhan kerja **tanpa mengubah nomor atau lokasi resminya**:
 
-![Gambar 9 — Reporting & KPI — rekap per jenis, status, dan standar, serta tombol Ekspor CSV](images/panduan/19-reporting.png)
-*Gambar 9. Reporting & KPI — rekap per jenis, status, dan standar, serta tombol Ekspor CSV*
+- Satu dokumen boleh masuk beberapa folder.
+- Menghapus folder **tidak** menghapus dokumen.
+- **Kategori** adalah label berwarna, misalnya "Wajib Dibaca".
 
-### 4.7 Manajemen Pengguna & Hak Akses (`Operasional → Manajemen Pengguna & Hak Akses`)
-- Tabel seluruh pengguna: Nama, Email, Fungsi, Peran, Status (Aktif/Nonaktif).
-- Khusus **System Administrator**: tombol **+ Pengguna Baru** dan tombol **Nonaktifkan/Aktifkan** per pengguna (lihat gambar di [5.5](#55-menambah-pengguna-baru)).
+Folder dan kategori dikelola Document Controller atau System Administrator. Semua pengguna bisa menjelajahinya.
 
-### 4.8 Master Data (`Operasional → Master Data`)
-- **Fungsi / Departemen:** daftar fungsi beserta kodenya.
-- **Daftar Standar:** daftar standar (ISO 9001, 14001, 45001, 27001, 22301, 37001, 31000, 15489, SMK3, dll.) beserta kodenya.
-- Khusus **System Administrator**: form tambah fungsi dan tambah standar (lihat gambar di [5.7](#57-menambah-fungsidepartemen)). Peran lain hanya dapat melihat.
+![Gambar 13 — Folder Virtual & Kategori: pilih folder di kiri untuk melihat isinya.](images/panduan/15-folder-virtual.png)
+*Gambar 13. Folder Virtual & Kategori: pilih folder di kiri untuk melihat isinya.*
 
-### 4.9 Audit Trail (`Operasional → Audit Trail`)
-Catatan **append-only** (tidak bisa diubah/dihapus) seluruh aktivitas.
-- Kolom: Waktu, Aktor, Aksi, Entitas, Keterangan.
-- Filter: kotak **Cari aktor atau keterangan** dan pilihan **Aksi** (Login, Buat, Perubahan Status, Hapus, Pulihkan, Perubahan Master Data, Lihat, Ekspor).
-- Menampilkan maksimal 200 entri terbaru sesuai filter.
 
-![Gambar 10 — Audit Trail — kotak pencarian, filter Aksi, dan tabel log](images/panduan/22-audit-trail.png)
-*Gambar 10. Audit Trail — kotak pencarian, filter Aksi, dan tabel log*
+### 4.5 Papan Approval
 
-### 4.10 Pusat Notifikasi (ikon lonceng)
-- Angka merah = jumlah notifikasi belum dibaca.
-- Kategori: **Menunggu Persetujuan**, **Mendekati Kedaluwarsa**, **Dokumen Dibagikan**, **Ditugaskan**.
-- Klik notifikasi untuk langsung membuka dokumen terkait (notifikasi otomatis ditandai dibaca).
-- **Tandai semua dibaca** untuk mengosongkan penanda.
+Papan kanban berisi dokumen yang sedang berjalan, dalam tiga kolom **DRAFT, REVIEW, dan APPROVAL**. Setiap kartu menunjukkan:
 
-![Gambar 11 — Pusat Notifikasi (ikon lonceng)](images/panduan/03-notifikasi.png)
-*Gambar 11. Pusat Notifikasi (ikon lonceng)*
+- kode, judul, klasifikasi, standar, fungsi, dan pemilik;
+- lama dokumen menunggu;
+- tombol **Dorong ke …** bila Anda berwenang.
 
-### 4.11 Pencarian Cepat (topbar)
-Ketik judul, kode, atau kata kunci lalu tekan **Enter** — Anda dibawa ke Register Dokumen dengan filter kata kunci sudah terisi.
+![Gambar 14 — Papan Approval: dokumen per tahap beserta tombol pendorong.](images/panduan/14-papan-approval.png)
+*Gambar 14. Papan Approval: dokumen per tahap beserta tombol pendorong.*
 
-### 4.12 Menu Bertanda ROADMAP
-Folder Virtual & Kategori, Records Register, Retention & Archive, Compliance Matrix, Legal Register, Register Risiko, Knowledge Base & Discovery, Asisten AI, Comment & Discussion, Integration & API, System Administration. Menu ini **belum aktif**; jika diklik hanya muncul halaman penjelasan.
 
-![Gambar 12 — Contoh halaman menu Roadmap (Asisten AI) — belum aktif](images/panduan/23-menu-roadmap.png)
-*Gambar 12. Contoh halaman menu Roadmap (Asisten AI) — belum aktif*
+### 4.6 Tracking Penyusunan Dokumen
+
+Jejak pembuatan **dokumen baru** dari permintaan sampai masuk register resmi, dalam **8 tahap**:
+
+1. Permintaan
+2. Undangan Rapat
+3. Rapat (anggaran & foto)
+4. Bukti Notulen
+5. Daftar Hadir & TTD
+6. Finalisasi
+7. Pengesahan
+8. Masuk Register Utama
+
+Halaman daftar menampilkan:
+
+- jumlah proyek per status: Permintaan, Penyusunan, Menunggu Pengesahan, Disahkan, dan Ditolak;
+- tabel proyek dengan progres (misalnya 2/8) dan tahap berikutnya.
+
+Centang **Hanya milik/tugas saya** untuk menyaring daftar.
+
+![Gambar 15 — Daftar proyek penyusunan dan progres tahapannya.](images/panduan/16-tracking-penyusunan.png)
+*Gambar 15. Daftar proyek penyusunan dan progres tahapannya.*
+
+
+![Gambar 16 — Detail proyek penyusunan: 8 tahap, pemohon, penyusun, anggaran rapat, dan daftar rapat pembahasan.](images/panduan/17-detail-penyusunan.png)
+*Gambar 16. Detail proyek penyusunan: 8 tahap, pemohon, penyusun, anggaran rapat, dan daftar rapat pembahasan.*
+
+
+### 4.7 Records Register
+
+Register **rekaman terkendali** (bukti kegiatan, ISO 9001 klausul 7.5.3) beserta lokasi simpan dan jatuh tempo retensinya. Statusnya: **Aktif, Inaktif, Dimusnahkan, Permanen**. Rekaman yang sedang ditahan karena perkara diberi tanda **Legal Hold**. Klik baris untuk melihat detail dan aksi.
+
+![Gambar 17 — Records Register.](images/panduan/19-records-register.png)
+*Gambar 17. Records Register.*
+
+
+### 4.8 Retention & Archive
+
+Berisi **Jadwal Retensi Arsip (JRA)** per seri rekaman: masa aktif, masa inaktif, keterangan akhir (dimusnahkan, permanen, atau ditinjau ulang), dan dasar hukum. Halaman ini juga menampilkan daftar kerja:
+
+- **Siap Dipindah ke Inaktif**;
+- **Jatuh Tempo Retensi** (untuk dimusnahkan atau diserahkan permanen);
+- **Legal Hold**.
+
+Mengacu UU 43/2009 tentang Kearsipan.
+
+![Gambar 18 — Retention & Archive: daftar kerja retensi dan Jadwal Retensi Arsip.](images/panduan/21-retensi-arsip.png)
+*Gambar 18. Retention & Archive: daftar kerja retensi dan Jadwal Retensi Arsip.*
+
+
+### 4.9 Compliance Matrix
+
+Matriks **klausul standar × dokumen**. Setiap sel dinilai **Compliant, Partial, Gap**, atau Belum Dinilai. Bagian **Gap Analysis & Tindak Lanjut** merangkum gap, dan tombol **Buat Temuan** mengangkat gap menjadi temuan CAPA. Hanya Compliance & Risk Admin yang dapat menilai; peran lain dengan akses Reporting hanya melihat.
+
+![Gambar 19 — Compliance Matrix: ringkasan penilaian dan matriks klausul × dokumen.](images/panduan/22-compliance-matrix.png)
+*Gambar 19. Compliance Matrix: ringkasan penilaian dan matriks klausul × dokumen.*
+
+
+### 4.10 Legal Register
+
+Daftar peraturan perundang-undangan dan persyaratan lain yang berlaku (ISO 14001/45001 klausul 6.1.3 & 9.1.2), beserta **evaluasi kepatuhan berkala**:
+
+- Kartu statistik: **Patuh, Patuh Sebagian, Tidak Patuh, Belum Dievaluasi, Evaluasi Terlambat**. Klik kartu untuk memfilter.
+- Setiap peraturan menyimpan riwayat evaluasi dan jadwal evaluasi berikutnya.
+
+![Gambar 20 — Legal Register dan status kepatuhan.](images/panduan/23-legal-register.png)
+*Gambar 20. Legal Register dan status kepatuhan.*
+
+
+### 4.11 Register Risiko
+
+Manajemen risiko berbasis ISO 31000 dan ISO 9001 klausul 6.1:
+
+- Kartu jumlah risiko per **level residual**.
+- Daftar risiko: kode, fungsi/owner, kategori, nilai inherent dan residual, perlakuan, dan status.
+- **Peta Panas Risiko** (matriks 5×5).
+- Setiap risiko bisa diberi daftar **kontrol**.
+
+![Gambar 21 — Register Risiko.](images/panduan/25-register-risiko.png)
+*Gambar 21. Register Risiko.*
+
+
+![Gambar 22 — Peta Panas Risiko (Likelihood × Impact).](images/panduan/25b-peta-panas.png)
+*Gambar 22. Peta Panas Risiko (Likelihood × Impact).*
+
+
+### 4.12 Audit Internal & Audit Eksternal
+
+Program audit dari perencanaan, pelaksanaan, sampai temuan.
+
+- **Audit Internal**: jenis audit sistem, proses, produk, atau tindak lanjut.
+- **Audit Eksternal**: sertifikasi, surveilans, resertifikasi, pelanggan, regulator, atau pemasok, lengkap dengan nama lembaga dan nomor referensi.
+- Status audit: **Terjadwal → Berlangsung → Selesai**, atau Dibatalkan.
+- Di dalam audit ada **jadwal sesi** (siapa diaudit, kapan, di mana) dan **checklist**.
+- Butir checklist bernilai *ketidaksesuaian* bisa langsung **dijadikan temuan**.
+
+![Gambar 23 — Daftar Audit Internal.](images/panduan/27-audit-internal.png)
+*Gambar 23. Daftar Audit Internal.*
+
+
+![Gambar 24 — Detail audit: jadwal sesi dan checklist dengan hasil penilaian.](images/panduan/28-detail-audit.png)
+*Gambar 24. Detail audit: jadwal sesi dan checklist dengan hasil penilaian.*
+
+
+![Gambar 25 — Daftar Audit Eksternal.](images/panduan/28b-audit-eksternal.png)
+*Gambar 25. Daftar Audit Eksternal.*
+
+
+### 4.13 Register Temuan & CAPA
+
+Temuan bisa berupa **NC Mayor, NC Minor, OFI** (peluang perbaikan), **Observasi**, atau **Strength**, dari audit internal, eksternal, maupun sumber lain. Alurnya:
+
+**Terbuka → Analisis Akar Masalah (RCA) → CAPA berjalan → Verifikasi efektivitas → Tertutup** (atau Ditolak)
+
+Kartu statistiknya: Terbuka, Terlambat, CAPA & Verifikasi, dan Tertutup. Klik **Rincian & CAPA** untuk mengisi akar masalah, tindakan, dan verifikasi.
+
+![Gambar 26 — Register Temuan & CAPA.](images/panduan/29-temuan-capa.png)
+*Gambar 26. Register Temuan & CAPA.*
+
+
+![Gambar 27 — Rincian temuan: akar masalah, tindakan koreksi/preventif, verifikasi, dan penutupan.](images/panduan/29b-detail-temuan.png)
+*Gambar 27. Rincian temuan: akar masalah, tindakan koreksi/preventif, verifikasi, dan penutupan.*
+
+
+### 4.14 Tinjauan Manajemen
+
+Rapat tinjauan manajemen sesuai ISO 9001 klausul 9.3. Bagian **Data Terkini sebagai Bahan Input Rapat** mengambil data otomatis dari modul lain:
+
+- temuan terbuka;
+- risiko tinggi/ekstrem;
+- audit selesai;
+- tindak lanjut terbuka.
+
+Notulen memuat **Input (9.3.2)** dan **Output (9.3.3)**. **Tindak lanjut** dicatat dengan PIC dan tenggat. Rapat yang sudah **Selesai** menjadi rekaman wajib dan tidak bisa dihapus.
+
+![Gambar 28 — Tinjauan Manajemen beserta data input otomatis.](images/panduan/29c-tinjauan-manajemen.png)
+*Gambar 28. Tinjauan Manajemen beserta data input otomatis.*
+
+
+### 4.15 Knowledge Base & Discovery
+
+Satu kotak pencarian untuk **seluruh modul**: dokumen, rekaman, risiko, temuan, peraturan, audit, proyek penyusunan, dan klausul standar. Hasilnya selalu sesuai hak akses Anda. Halaman ini juga menampilkan:
+
+- **Jelajahi Dokumen Berlaku** (per standar, fungsi, dan jenis);
+- **Paling Sering Diakses**;
+- **Baru Berlaku**;
+- **Tinjau Ulang ≤ 60 Hari**.
+
+> Pencarian mencakup metadata dan ringkasan isi. Teks di **dalam** berkas PDF belum ikut diindeks.
+
+![Gambar 29 — Knowledge Base & Discovery dengan contoh pencarian "K3".](images/panduan/30-knowledge-base.png)
+*Gambar 29. Knowledge Base & Discovery dengan contoh pencarian "K3".*
+
+
+### 4.16 Asisten AI
+
+Ada tiga tab:
+
+- **Pencarian & Regulasi**: memeriksa apakah dokumen serupa sudah ada dan merekomendasikan standar, klausul, atau regulasi.
+- **Rancang Dokumen Baru**: membuat rancangan awal dokumen yang bisa langsung diajukan sebagai permintaan penyusunan.
+- **Riwayat**: hasil AI sebelumnya.
+
+> Fitur AI memerlukan **Anthropic API Key** yang diisi admin di **Integration & API**. Selama belum dikonfigurasi, muncul label "AI belum aktif". Pencarian dokumen serupa tetap berjalan, tetapi tanpa jawaban AI. Ada batas 20 permintaan per pengguna per jam.
+
+![Gambar 30 — Asisten AI.](images/panduan/31-asisten-ai.png)
+*Gambar 30. Asisten AI.*
+
+
+### 4.17 Comment & Discussion
+
+Kotak masuk semua utas diskusi pada dokumen yang boleh Anda lihat. Tab-tabnya:
+
+- **Utas Terbuka**;
+- **Menyebut Saya**;
+- **Utas & Dokumen Saya**;
+- **Selesai**.
+
+Diskusi **dimulai dari halaman detail dokumen**. Ketik **@nama** agar rekan mendapat notifikasi.
+
+![Gambar 31 — Diskusi di halaman detail dokumen.](images/panduan/13-diskusi-dokumen.png)
+*Gambar 31. Diskusi di halaman detail dokumen.*
+
+
+![Gambar 32 — Halaman Comment & Discussion.](images/panduan/32-diskusi.png)
+*Gambar 32. Halaman Comment & Discussion.*
+
+
+### 4.18 Reporting & KPI
+
+KPI pengelolaan dokumen dan sistem manajemen, dihitung langsung dari data seluruh modul. KPI yang datanya belum ada ditandai **"Belum terukur"**, bukan diisi perkiraan. Isinya:
+
+- pilih **Periode** (tahun);
+- KPI Pengelolaan Dokumen;
+- KPI Governance, Risiko & Audit;
+- tren bulanan;
+- waktu siklus per standar;
+- dokumen paling sering diakses.
+
+Tombol **Ekspor CSV** mengunduh data untuk Excel.
+
+![Gambar 33 — Reporting & KPI.](images/panduan/33-reporting.png)
+*Gambar 33. Reporting & KPI.*
+
+
+### 4.19 Manajemen Pengguna & Hak Akses (System Administrator)
+
+Fungsi halaman ini:
+
+- Daftar akun beserta peran, fungsi, status (Aktif/Nonaktif), login terakhir, dan penanda *Belum ganti password awal*.
+- Tombol **Pengguna Baru**, **Ubah**, **Reset password**, dan **Hapus akun**.
+- **Matriks Akses Klasifikasi Dokumen** per peran.
+
+![Gambar 34 — Manajemen Pengguna & Hak Akses.](images/panduan/34-pengguna.png)
+*Gambar 34. Manajemen Pengguna & Hak Akses.*
+
+
+### 4.20 Master Data (System Administrator)
+
+Master Data mengelola data acuan:
+
+- **Fungsi & Departemen**;
+- **Standar** dan **Klausul** per standar (klausul inilah baris Compliance Matrix).
+
+Data yang sudah dipakai dokumen tidak bisa dihapus sembarangan.
+
+![Gambar 35 — Master Data.](images/panduan/36-master-data.png)
+*Gambar 35. Master Data.*
+
+
+### 4.21 Pengaturan Perusahaan & Pengaturan Penomoran (System Administrator)
+
+- **Pengaturan Perusahaan**: **Logo Halaman Login** dan **Logo Sidebar**. Nama dan alamat perusahaan mengikuti data lisensi.
+- **Pengaturan Penomoran Dokumen**: **Formula Penomoran** dengan token `{type}` (kode jenis), `{function}` (kode fungsi), `{year}` (4 digit tahun), `{yy}` (2 digit tahun), dan `{seq}` (nomor urut, **wajib di posisi terakhir**). Atur juga **Digit Nomor Urut**; **Contoh Hasil** tampil langsung saat Anda mengetik.
+
+![Gambar 36 — Pengaturan Perusahaan (logo).](images/panduan/37-pengaturan-perusahaan.png)
+*Gambar 36. Pengaturan Perusahaan (logo).*
+
+
+![Gambar 37 — Pengaturan Penomoran Dokumen.](images/panduan/38-penomoran.png)
+*Gambar 37. Pengaturan Penomoran Dokumen.*
+
+
+### 4.22 Integration & API (System Administrator)
+
+Integration & API menyimpan konfigurasi integrasi:
+
+- **Email (SMTP)**, untuk notifikasi email. Gunakan tombol *Kirim Email Uji Ke* untuk mencoba.
+- **Asisten AI (Claude)**, dengan Anthropic API Key.
+- **LDAP**, **DocuSign**, dan **Google Drive**.
+
+Status tiap integrasi: Terhubung, Belum Diuji, atau Gagal Terakhir Diuji.
+
+![Gambar 38 — Integration & API.](images/panduan/39-integrasi.png)
+*Gambar 38. Integration & API.*
+
+
+### 4.23 System Administration (System Administrator)
+
+Kesehatan server:
+
+- versi PHP/Laravel dan database;
+- zona waktu;
+- cache/sesi/antrean;
+- ukuran log dan penyimpanan dokumen;
+- kecocokan jumlah berkas terdaftar dengan berkas di penyimpanan;
+- versi aplikasi.
+
+Setiap item bertanda **OK / Perhatian / Kritis**. Tersedia tombol **bersihkan cache**.
+
+![Gambar 39 — System Administration (contoh dari server uji; daftar peringatan di server Anda bisa berbeda).](images/panduan/40-system-admin.png)
+*Gambar 39. System Administration (contoh dari server uji; daftar peringatan di server Anda bisa berbeda).*
+
+
+### 4.24 Audit Trail (System Administrator, Auditor)
+
+Catatan **permanen dan tidak bisa diubah** atas semua aktivitas:
+
+- login (berhasil/gagal);
+- pembuatan dan perubahan data;
+- perpindahan status beserta alasannya;
+- unduhan berkas, dan sebagainya.
+
+Bisa difilter per pengguna, jenis aksi, modul, dan tanggal.
+
+![Gambar 40 — Audit Trail.](images/panduan/41-audit-trail.png)
+*Gambar 40. Audit Trail.*
+
 
 ---
 
 ## 5. Panduan Penginputan (Langkah demi Langkah)
 
-Keterangan simbol: **(wajib)** = harus diisi, form tidak bisa disimpan jika kosong.
+> Kolom bertanda wajib harus diisi; tombol simpan menolak jika ada yang kosong dan menampilkan pesan di bawah kolom. Semua penyimpanan tercatat di Audit Trail.
 
-### 5.1 Mengajukan Permintaan Penyusunan Dokumen
-**Peran:** Requester (atau siapa saja yang membutuhkan dokumen baru)
-**Menu:** Tracking Penyusunan Dokumen → **+ Permintaan Baru**
+### 5.1 Membuat dokumen baru di register *(Document Drafter / Document Controller)*
 
-| Kolom | Cara mengisi | Contoh |
+1. Buka **Register Dokumen** lalu klik **Dokumen Baru**.
+2. Isi formulir:
+
+| Kolom | Isi | Wajib |
 |---|---|---|
-| **Judul Dokumen** (wajib) | Judul lengkap dan jelas, diawali jenis dokumen | `SOP Evaluasi Kepuasan Pelanggan` |
-| **Jenis Dokumen** | Pilih: Kebijakan / Manual / SOP / Work Instruction / Formulir | `SOP` |
-| **Fungsi/Departemen Pengaju** | Pilih fungsi pemilik dokumen — menentukan kode fungsi pada nomor dokumen nanti | `Quality Assurance` |
-| **Standar Terkait** | Klik satu atau lebih *chip* standar; chip terpilih berwarna biru. Klik lagi untuk membatalkan | `ISO9001` |
-| **Level Klasifikasi Awal** | Pilih level keamanan (lihat 3.6) | `internal` |
-| **Alasan Kebutuhan** (wajib) | Jelaskan latar belakang, temuan audit, atau regulasi yang mendasari | `Temuan audit eksternal ISO 9001 klausul 9.1.2 — belum ada prosedur baku pengukuran kepuasan pelanggan.` |
+| **Judul** | Judul lengkap dokumen, mis. *Prosedur Tanggap Darurat* | Ya |
+| **Jenis** | Kebijakan / Manual / SOP / Work Instruction / Formulir | Ya |
+| **Fungsi/Departemen** | Fungsi pemilik dokumen (menentukan kode, mis. HSSE) | Ya |
+| **Klasifikasi** | Public s.d. Top Secret (lihat 3.3) | Ya |
+| **Standar Terkait** | Klik satu atau beberapa chip standar (boleh lebih dari satu) | Tidak |
 
-![Gambar 13 — Form Permintaan Baru yang sudah diisi](images/panduan/12-form-permintaan-baru.png)
-*Gambar 13. Form Permintaan Baru yang sudah diisi*
+3. Klik **Buat Dokumen**. Nomor (mis. SOP-HSSE-002) dibuat otomatis dan status awal adalah **Draft**.
 
-Klik **Ajukan Permintaan**. Sistem membuat nomor `REQ-YYYY-NNN`, permintaan muncul di daftar Tracking pada tahap **1/8 — Permintaan**, dan tercatat di Audit Trail.
+![Gambar 41 — Formulir Dokumen Baru. Chip standar yang dipilih tampak tersorot.](images/panduan/09-form-dokumen-baru.png)
+*Gambar 41. Formulir Dokumen Baru. Chip standar yang dipilih tampak tersorot.*
 
-### 5.2 Membuat Dokumen Baru Langsung di Register
-Gunakan jalur ini untuk dokumen yang **tidak memerlukan rapat pembahasan** (mis. revisi kecil, formulir sederhana). Untuk dokumen yang wajib dibahas lintas fungsi, gunakan 5.1.
 
-**Menu:** Register Dokumen → **+ Dokumen Baru**
+> Untuk dokumen yang **benar-benar baru** dan perlu rapat pembahasan, gunakan jalur **Tracking Penyusunan** (5.6–5.7). Jalur itu menghasilkan dokumen Released Rev 0 secara otomatis setelah disahkan.
 
-| Kolom | Cara mengisi | Contoh |
+### 5.2 Mengunggah berkas & mendorong dokumen sampai Released
+
+1. Buka detail dokumen (klik barisnya di Register).
+2. Di bagian **Berkas Dokumen**, klik **Choose File**, pilih berkas, lalu klik **Unggah**.
+   - Berkas pertama otomatis menjadi **berkas utama**.
+   - Untuk bisa dirilis, berkas utama **wajib PDF**, karena tanda air *UNCONTROLLED COPY* hanya bisa ditempel pada PDF.
+3. Klik **Dorong ke: review**. Peran berikutnya otomatis mendapat notifikasi.
+4. **Reviewer** membuka dokumen, meninjau, memberi catatan di **Diskusi** bila perlu, lalu klik **Dorong ke: approval**.
+5. **Approver** klik **Dorong ke: released**. Tanggal berlaku dan tanggal tinjau ulang (+1 tahun) terisi otomatis.
+6. Pendorongan juga bisa dilakukan dari **Papan Approval** dengan tombol di setiap kartu.
+
+> Dokumen **Released** tidak bisa disunting diam-diam. Perubahan isi dilakukan lewat revisi oleh Document Controller. Hanya dokumen **Draft** yang boleh dihapus; selebihnya gunakan **Batalkan** atau **Cabut**.
+
+### 5.3 Membekukan, mencabut, membatalkan, atau menandai dokumen digantikan *(Document Controller / System Administrator)*
+
+1. Buka detail dokumen, lalu klik **Bekukan**, **Cabut**, **Batalkan**, atau **Tandai Digantikan**.
+2. Pada jendela konfirmasi:
+   - Isi **Alasan** (minimal 10 karakter).
+   - Untuk **Tandai Digantikan**, isi juga **Kode Dokumen Pengganti** (mis. SOP-QA-002). Kode ini harus sudah ada di register.
+3. Klik tombol konfirmasi. Status berubah, validitas menjadi *Tidak Berlaku*, dan alasan tercatat permanen.
+
+![Gambar 42 — Jendela konfirmasi "Tandai Digantikan": wajib kode pengganti dan alasan.](images/panduan/12-aksi-siklus-hidup.png)
+*Gambar 42. Jendela konfirmasi "Tandai Digantikan": wajib kode pengganti dan alasan.*
+
+
+### 5.4 Berdiskusi pada dokumen
+
+1. Buka detail dokumen dan gulir ke **Diskusi**.
+2. Ketik komentar. Ketik **@** lalu nama rekan untuk menyebutnya; rekan tersebut mendapat notifikasi.
+3. Klik **Kirim**. Gunakan **Balas** untuk menanggapi, **Sunting/Hapus** untuk komentar sendiri, dan **Tandai selesai** bila pembahasan tuntas.
+
+### 5.5 Mengelola folder & kategori *(Document Controller / System Administrator)*
+
+1. Buka **Folder Virtual & Kategori**.
+2. **Folder baru**: isi **Nama Folder**, pilih **Di dalam** (folder induk, bila subfolder), isi **Keterangan**, lalu klik **Simpan**.
+3. **Kategori baru**: isi **Nama Kategori**, pilih **Warna**, lalu klik **Simpan**.
+4. Pilih folder lalu klik **Tambah Dokumen** untuk memasukkan dokumen. Satu dokumen boleh masuk ke beberapa folder.
+
+### 5.6 Mengajukan permintaan dokumen baru *(Requester)*
+
+1. Buka **Tracking Penyusunan Dokumen** lalu klik **Permintaan Baru**.
+2. Isi formulir:
+
+| Kolom | Isi | Wajib |
 |---|---|---|
-| **Judul Dokumen** (wajib) | Judul lengkap | `SOP Penanganan Keluhan Pelanggan` |
-| **Jenis Dokumen** | Pilih jenis | `SOP` |
-| **Fungsi/Departemen Pengaju** | Pilih fungsi pemilik | `Quality Assurance` |
-| **Standar Terkait** | Klik satu/lebih chip standar | `ISO9001` |
-| **Level Klasifikasi Awal** | Pilih level | `internal` |
-| **Kata Kunci** | Beberapa kata dipisah **koma** — memudahkan pencarian | `keluhan, layanan pelanggan, CAPA` |
+| **Judul Dokumen yang Diminta** | mis. *Prosedur Cuti Karyawan* | Ya |
+| **Jenis Dokumen** | Kebijakan / Manual / SOP / Work Instruction / Formulir | Ya |
+| **Fungsi/Departemen Pengaju** | Fungsi Anda | Ya |
+| **Klasifikasi Awal** | Tingkat kerahasiaan | Ya |
+| **Alasan Kebutuhan** | Latar belakang/dasar kebutuhan (mis. temuan audit, regulasi baru) | Ya |
+| **Standar Terkait** | Chip standar acuan | Tidak |
 
-![Gambar 14 — Form Dokumen Baru yang sudah diisi — chip ISO9001 terpilih (biru)](images/panduan/06-form-dokumen-baru.png)
-*Gambar 14. Form Dokumen Baru yang sudah diisi — chip ISO9001 terpilih (biru)*
+3. Klik **Ajukan Permintaan**. Nomor permintaan (mis. **REQ-2026-003**) dibuat otomatis dan Document Controller mendapat notifikasi.
 
-Klik **Simpan sebagai Draft**. Hasilnya:
-- Nomor otomatis (mis. `SOP-QA-004`), status **Draft**, versi **0.1**, validitas **Belum Berlaku**.
-- **Pemilik** = nama pengguna yang sedang aktif.
-- Revisi 0 tercatat dengan catatan *"Draf awal disusun."*
+![Gambar 43 — Formulir Permintaan Baru penyusunan dokumen.](images/panduan/16b-form-permintaan.png)
+*Gambar 43. Formulir Permintaan Baru penyusunan dokumen.*
 
-Klik **Batal** untuk kembali tanpa menyimpan.
 
-### 5.3 Memajukan Status Dokumen (Review → Approval → Released → Obsolete)
-**Cara 1 — dari Detail Dokumen:**
-1. Buka dokumen dari Register.
-2. Pastikan peran aktif Anda sesuai (tabel di bawah).
-3. Klik tombol **Majukan ke [status berikutnya]** (atau **Nyatakan Obsolete** untuk dokumen Released).
-4. Pada jendela **Konfirmasi Perubahan Status**, baca ringkasannya lalu klik **Konfirmasi**.
+> Tip: tab **Rancang Dokumen Baru** di **Asisten AI** dapat membuat rancangan awal lalu mengajukannya sebagai permintaan.
 
-![Gambar 15 — Jendela Konfirmasi Perubahan Status](images/panduan/08-konfirmasi-status.png)
-*Gambar 15. Jendela Konfirmasi Perubahan Status*
+### 5.7 Menyusun dokumen sampai disahkan *(Document Controller → Drafter → Ratifier)*
 
-**Cara 2 — dari Papan Approval:**
-1. Cari kartu dokumen di kolom statusnya.
-2. Klik tombol di bawah kartu (mis. **Approval →**).
-3. Klik **OK** pada jendela konfirmasi.
+1. **Penugasan (Document Controller).** Buka proyek, pilih penyusun di **Tugaskan ke…**, lalu klik **OK**. Alternatifnya:
+   - Drafter mengambil sendiri lewat **Ambil & Mulai Susun**.
+   - Permintaan yang tidak layak bisa di-**Tolak** dengan alasan.
+2. **Undangan rapat (Drafter).** Klik **Undangan Rapat**, isi **Agenda**, **Waktu**, dan **Tempat**, lalu klik **Jadwalkan**.
+3. **Pelaksanaan rapat.** Setelah rapat berlangsung, klik **Tandai Sudah Dilaksanakan**, lalu lengkapi:
+   - **Anggaran Rapat** dan **Foto** kegiatan;
+   - **Notulen**: tulis ringkasan lalu klik **Simpan Notulen**, dan/atau **Unggah Bukti Notulen**;
+   - **Daftar Hadir & TTD**: tambahkan peserta (nama, jabatan) lalu minta peserta **tanda tangan** di kotak tanda tangan layar (mouse/jari).
+4. **Finalisasi (Drafter).** Klik **Finalisasi Dokumen**, isi **Ringkasan/Isi Final**, lalu unggah **Berkas Final (PDF)**, yang wajib PDF. Tombol finalisasi baru aktif setelah ada rapat yang dilaksanakan.
+5. **Pengesahan (Ratifier).** Periksa berkas final, lalu pilih salah satu:
+   - klik **Sahkan Dokumen**;
+   - atau **Kembalikan** ke penyusun dengan catatan perbaikan.
+6. **Masuk register.** Setelah disahkan, sistem otomatis membuat dokumen baru berstatus **Released Rev 0** dengan nomor resmi, dan berkas final menjadi berkas utamanya.
 
-| Perpindahan | Peran yang berwenang |
+![Gambar 44 — Formulir Undangan Rapat Pembahasan: isi Agenda, Waktu, dan Tempat, lalu klik Jadwalkan.](images/panduan/18-rapat-pembahasan.png)
+*Gambar 44. Formulir Undangan Rapat Pembahasan: isi Agenda, Waktu, dan Tempat, lalu klik Jadwalkan.*
+
+
+### 5.8 Mendaftarkan rekaman & mengatur retensi *(Document Controller / Compliance & Risk Admin)*
+
+**A. Membuat seri rekaman (Jadwal Retensi Arsip).** Lakukan sekali per jenis rekaman.
+
+1. Buka **Retention & Archive** lalu klik **Tambah Seri**.
+2. Isi kolom berikut:
+
+| Kolom | Contoh |
 |---|---|
-| Draft → Review | Document Drafter, Document Controller |
-| Review → Approval | Reviewer, Document Controller |
-| Approval → Released | Approver, Document Controller |
-| Released → Obsolete | Ratifier, Document Controller |
+| **Kode Seri** | REK-K3 (huruf besar/angka/titik/strip) |
+| **Nama Seri** | Rekaman Inspeksi K3 |
+| **Unit Pengolah** | HSSE |
+| **Retensi Aktif (th)** | 2 |
+| **Retensi Inaktif (th)** | 3 |
+| **Keterangan** | Dimusnahkan / Permanen / Dinilai kembali |
+| **Dasar Hukum/Alasan Retensi** | PP 50/2012 |
+| **Deskripsi** | opsional |
 
-Setiap perpindahan otomatis: menambah baris Riwayat Revisi, memperbarui validitas, dan mencatat Audit Trail. Saat **Released**: versi jadi 1.0 dan Tanggal Efektif = hari ini.
+3. Klik **Simpan**.
 
-![Gambar 16 — Jika peran aktif tidak berwenang (di sini: Viewer), tombol abu-abu dan muncul peringatan](images/panduan/09-peran-tidak-berwenang.png)
-*Gambar 16. Jika peran aktif tidak berwenang (di sini: Viewer), tombol abu-abu dan muncul peringatan*
+**B. Mendaftarkan rekaman.**
 
-### 5.4 Memproses Tracking Penyusunan (Tahap 1–8)
-**Menu:** Tracking Penyusunan Dokumen → klik kartu permintaan.
+1. Buka **Records Register** lalu klik **Daftarkan Rekaman**.
+2. Isi kolom berikut:
+   - **Seri Rekaman (JRA)** dan **Judul Rekaman**;
+   - **Tanggal Rekaman**, yang tidak boleh di masa depan;
+   - **Unit**;
+   - **Media**: Fisik, Elektronik, atau Hybrid;
+   - **Lokasi Simpan**, mis. *Lemari arsip QA-02*;
+   - **Klasifikasi** dan **Deskripsi**.
+3. Klik **Daftarkan**. Jatuh tempo inaktif dan musnah dihitung otomatis dari seri.
 
-**Tahap 1 — Permintaan**
-Baca **Alasan Kebutuhan**. Jika permintaan layak diproses, klik **Kirim Undangan Rapat**.
+![Gambar 45 — Formulir Daftarkan Rekaman.](images/panduan/20-form-rekaman.png)
+*Gambar 45. Formulir Daftarkan Rekaman.*
 
-![Gambar 17 — Tahap 1 — Permintaan: stepper 8 tahap, alasan kebutuhan, dan tombol Kirim Undangan Rapat](images/panduan/13-tracking-permintaan.png)
-*Gambar 17. Tahap 1 — Permintaan: stepper 8 tahap, alasan kebutuhan, dan tombol Kirim Undangan Rapat*
 
-**Tahap 2 — Undangan Rapat**
-Jadwalkan rapat bersama fungsi terkait dan reviewer (di luar aplikasi: email/kalender). Lalu klik **Mulai Sesi Rapat**.
+**C. Aksi rekaman.** Buka detail rekaman di Records Register, atau gunakan daftar kerja di Retention & Archive:
 
-**Tahap 3 — Rapat Pembahasan: mencatat sesi rapat**
-1. Klik **+ Sesi Rapat**.
-2. Isi form:
+- **Pindahkan ke Inaktif**;
+- **Legal Hold** (tahan pemusnahan) dan lepaskan kembali;
+- **Musnahkan**, dengan nomor berita acara pemusnahan;
+- **Serahkan Permanen**.
 
-| Kolom | Cara mengisi | Contoh |
-|---|---|---|
-| **Anggaran (Rp)** | Angka saja tanpa titik/koma; isi `0` jika tanpa biaya | `750000` |
-| **Peserta** | Nama-nama peserta dipisah **koma** | `Rangga Pradipta, Siti Marlina, Bayu Kusuma` |
-| **Foto dokumentasi** | Centang jika foto rapat sudah ada | ☑ |
-| **Bukti notulen** | Centang jika notulen rapat sudah dibuat | ☑ |
-| **Tanda tangan kehadiran lengkap** | Centang jika daftar hadir sudah ditandatangani seluruh peserta | ☑ |
+Pemusnahan dan penyerahan permanen hanya oleh **Ratifier** atau **Compliance & Risk Admin**.
 
-3. Klik **Simpan Sesi Rapat**. Sesi tercatat sebagai *Rapat N* dengan **tanggal hari ini** (tanggal diisi otomatis).
+### 5.9 Menilai Compliance Matrix *(Compliance & Risk Admin)*
 
-![Gambar 18 — Form sesi rapat: anggaran, peserta, dan tiga kotak centang bukti](images/panduan/14-tracking-form-rapat.png)
-*Gambar 18. Form sesi rapat: anggaran, peserta, dan tiga kotak centang bukti*
+1. Buka **Compliance Matrix** dan pilih standar pada filter.
+2. Klik sel pertemuan **klausul × dokumen**.
+3. Pilih **Compliant / Partial / Gap**, isi **Catatan** (mis. bagian dokumen yang memenuhi), lalu simpan.
+4. Untuk gap, gunakan **Buat Temuan** di bagian *Gap Analysis & Tindak Lanjut* agar tindak lanjutnya tercatat sebagai CAPA.
 
-4. Ulangi untuk Rapat 2, 3, dst. bila pembahasan berlanjut.
-5. Klik **Lanjut ke Bukti Notulen** (aktif jika minimal 1 sesi sudah dicatat).
+### 5.10 Menambah peraturan & evaluasi kepatuhan *(Compliance & Risk Admin)*
 
-![Gambar 19 — Sesi Rapat 1 tercatat — tombol Lanjut ke Bukti Notulen kini aktif](images/panduan/15-tracking-rapat-tercatat.png)
-*Gambar 19. Sesi Rapat 1 tercatat — tombol Lanjut ke Bukti Notulen kini aktif*
+1. Buka **Legal Register** lalu klik **Tambah Peraturan**.
+2. Isi kolom berikut:
 
-**Tahap 4 — Bukti Notulen**
-Pastikan minimal satu sesi bertanda *Notulen lengkap*. Jika belum, tambahkan sesi rapat baru dengan **Bukti notulen** dicentang. Lalu klik **Lanjut ke Daftar Hadir & TTD**.
+| Kolom | Contoh |
+|---|---|
+| **Judul Peraturan** | Penerapan Sistem Manajemen K3 |
+| **Nomor** | PP No. 50 Tahun 2012 |
+| **Jenis** | UU / PP / Perpres / Permen / Perda / Keputusan / SNI / Lainnya |
+| **Penerbit**, **Tanggal Terbit** | Pemerintah RI, 12-04-2012 |
+| **Kategori** | Lingkungan / K3 / Ketenagakerjaan / Mutu / Keamanan Informasi / Anti Penyuapan / Umum |
+| **Ringkasan**, **Pasal yang Relevan**, **Kewajiban yang Harus Dipenuhi** | teks bebas |
+| **Fungsi Penanggung Jawab**, **PIC** | HSSE, Manajer HSSE |
+| **Jadwal Evaluasi Pertama** | tanggal |
 
-**Tahap 5 — Daftar Hadir & TTD**
-Pastikan minimal satu sesi bertanda *✅ TTD lengkap*. Jika belum, tambahkan sesi dengan **Tanda tangan kehadiran lengkap** dicentang. Lalu klik **Lanjut ke Finalisasi**.
+3. Klik simpan. Kode peraturan dibuat otomatis.
+4. **Evaluasi kepatuhan**: buka peraturan dan tambahkan evaluasi.
+   - Isi **Hasil** (Patuh / Patuh Sebagian / Tidak Patuh).
+   - Isi **Tanggal Evaluasi** (tidak boleh di masa depan), **Bukti Pemenuhan**, **Catatan**, dan **Evaluasi Berikutnya**.
 
-> Tombol "Lanjut" akan tetap abu-abu selama syarat tahap belum terpenuhi.
+![Gambar 46 — Formulir Tambah Peraturan.](images/panduan/24-form-peraturan.png)
+*Gambar 46. Formulir Tambah Peraturan.*
 
-**Tahap 6 — Finalisasi**
-1. Ketik isi final dokumen pada kolom **Konten Final** (tujuan, ruang lingkup, definisi, prosedur, tanggung jawab, lampiran, dsb.).
-2. Klik **Finalisasi & Kirim untuk Pengesahan**.
-   *Jika kolom dibiarkan kosong, sistem mengisi teks bawaan "Draf final disetujui tim penyusun." — sebaiknya selalu isi konten yang sebenarnya.*
 
-![Gambar 20 — Tahap 6 — Finalisasi: mengisi Konten Final](images/panduan/16-tracking-finalisasi.png)
-*Gambar 20. Tahap 6 — Finalisasi: mengisi Konten Final*
+### 5.11 Menambah risiko & kontrol *(Function Head / Compliance & Risk Admin)*
 
-**Tahap 7 — Pengesahan** *(peran Ratifier)*
-1. Baca konten final yang ditampilkan.
-2. Verifikasi kelengkapan rapat: notulen, daftar hadir, dan tanda tangan.
-3. Klik **Pengesahan Dokumen**.
+1. Buka **Register Risiko** lalu klik **Risiko Baru**.
+2. Isi kolom berikut:
 
-![Gambar 21 — Tahap 7 — Pengesahan oleh Ratifier](images/panduan/17-tracking-pengesahan.png)
-*Gambar 21. Tahap 7 — Pengesahan oleh Ratifier*
+| Kolom | Isi |
+|---|---|
+| **Judul Risiko**, **Deskripsi** | mis. *Kebocoran data pribadi karyawan* |
+| **Kategori** | Strategis / Operasional / Kepatuhan / Keuangan / Keselamatan / Keamanan / Lingkungan / Reputasi |
+| **Fungsi/Departemen**, **Pemilik Risiko (Owner)** | Information Security, Manajer IT |
+| **Likelihood** & **Impact** *inherent* | 1–5 (sebelum kontrol) |
+| **Likelihood** & **Impact** *residual* | 1–5 (setelah kontrol) |
+| **Perlakuan Risiko** | Hindari / Kurangi / Alihkan / Terima |
+| **Rencana Perlakuan** | langkah penanganan |
+| **Status** | Teridentifikasi / Dinilai / Ditangani / Dipantau / Ditutup |
+| **Standar Terkait** | chip standar |
 
-**Tahap 8 — Register Utama (otomatis)**
-Sistem langsung:
-- Membuat dokumen di Register dengan nomor otomatis `JENIS-FUNGSI-NNN`,
-- Status **Released**, versi **1.0**, Revisi 1, validitas **Berlaku**, Tanggal Efektif = hari ini,
-- Pemilik = pemohon (Requester),
-- Menautkan dokumen ke proyek penyusunannya.
+3. Klik **Simpan**. Level (Rendah s.d. Ekstrem) dihitung otomatis dan risiko muncul di Peta Panas.
+4. Buka risiko lalu tambahkan **kontrol** (mis. *Enkripsi data saat disimpan*).
 
-Halaman detail Tracking akan menampilkan *"Selesai — Dokumen di Register Utama"* dengan tombol **Lihat Dokumen**.
+![Gambar 47 — Formulir Risiko Baru.](images/panduan/26-form-risiko.png)
+*Gambar 47. Formulir Risiko Baru.*
 
-![Gambar 22 — Tahap 8 selesai — dokumen telah terbit di Register Utama](images/panduan/18-tracking-selesai.png)
-*Gambar 22. Tahap 8 selesai — dokumen telah terbit di Register Utama*
 
-### 5.5 Menambah Pengguna Baru
-**Peran:** System Administrator
-**Menu:** Manajemen Pengguna & Hak Akses → **+ Pengguna Baru**
+### 5.12 Menjadwalkan & melaksanakan audit *(Auditor / Compliance & Risk Admin)*
 
-| Kolom | Cara mengisi | Contoh |
-|---|---|---|
-| **Nama** (wajib) | Nama lengkap | `Andi Saputra` |
-| **Email** (wajib) | Email kantor, format valid | `andi.saputra@perusahaan.co.id` |
-| **Fungsi/Departemen** | Pilih fungsi asal | `Finance` |
-| **Peran** (minimal 1) | Klik satu/lebih chip peran; default **Viewer** | `Requester`, `Reviewer` |
+1. Buka **Audit Internal** (atau **Audit Eksternal**) lalu klik **Jadwalkan Audit**.
+2. Isi formulir:
+   - **Judul Audit** dan **Jenis Audit**;
+   - **Tujuan** dan **Ruang Lingkup**;
+   - **Fungsi/Departemen Diaudit**;
+   - **Ketua Tim Audit** dan **Anggota Tim Audit**;
+   - **Standar/Kriteria Audit**;
+   - **Rencana Mulai** dan **Rencana Selesai**.
 
-Klik **Tambah Pengguna**. Pengguna langsung berstatus **Aktif** dan muncul di pemilih pengguna. Peran pertama yang dipilih akan menjadi peran awal saat pengguna tersebut dipilih.
+   Untuk audit eksternal, isi juga nama lembaga dan **No. Referensi**. Lalu simpan.
+3. Saat audit dimulai, klik **Mulai Pelaksanaan**. Status berubah menjadi *Berlangsung*.
+4. **Jadwal sesi**: tambahkan sesi dengan kolom berikut, lalu simpan:
+   - **Mulai** dan **Selesai**;
+   - **Proses / Klausul yang Diaudit**;
+   - **Fungsi Auditee**, **Auditee**, dan **Auditor**;
+   - **Lokasi** dan **Catatan**.
+5. **Checklist**: tambahkan butir **Klausul/Kriteria** dan **Pertanyaan / Hal yang Diperiksa**, lalu isi:
+   - **Hasil**: Sesuai, NC Minor, NC Mayor, OFI, Observasi, atau N/A;
+   - **Bukti Objektif** dan **Catatan Auditor**.
+6. Untuk butir bernilai ketidaksesuaian, klik **Jadikan temuan** agar langsung masuk Register Temuan & CAPA.
+7. Setelah selesai, klik **Selesaikan Audit** dan isi **Kesimpulan**.
 
-![Gambar 23 — Form Pengguna Baru (peran System Administrator) — peran Requester & Reviewer terpilih](images/panduan/20-manajemen-pengguna.png)
-*Gambar 23. Form Pengguna Baru (peran System Administrator) — peran Requester & Reviewer terpilih*
+### 5.13 Mencatat temuan & menuntaskan CAPA *(Auditor, Document Controller, Function Head, Compliance & Risk Admin)*
 
-**Prinsip pemberian peran:** berikan peran **seminimal mungkin** sesuai tugas (*least privilege*). Hindari memberi Drafter dan Approver pada orang yang sama untuk dokumen yang sama (pemisahan tugas).
+1. Buka **Register Temuan & CAPA** lalu klik **Temuan Baru**. Temuan juga bisa berasal dari checklist audit atau dari Compliance Matrix.
+2. Isi formulir:
 
-### 5.6 Menonaktifkan / Mengaktifkan Pengguna
-**Peran:** System Administrator
-1. Buka Manajemen Pengguna & Hak Akses.
-2. Klik **Nonaktifkan** pada baris pengguna (mis. karyawan mutasi/resign). Klik **Aktifkan** untuk memulihkan.
-3. Pengguna nonaktif tidak lagi muncul di pemilih pengguna. Riwayatnya tetap tersimpan di Audit Trail.
+| Kolom | Isi |
+|---|---|
+| **Jenis** | NC Mayor / NC Minor / OFI / Observasi / Strength |
+| **Sumber**, **Referensi Audit** | Audit internal / eksternal / lainnya; nama audit |
+| **Referensi Klausul** | mis. ISO 9001 7.2 |
+| **Judul Temuan**, **Deskripsi**, **Bukti** | uraian temuan dan bukti objektif |
+| **Fungsi/Departemen**, **Owner Tindak Lanjut** | fungsi dan penanggung jawab |
+| **Diangkat Oleh**, **Tenggat** | nama auditor, batas waktu |
+| **Standar Terkait** | chip standar |
 
-### 5.7 Menambah Fungsi/Departemen
-**Peran:** System Administrator
-**Menu:** Master Data → kartu **Fungsi / Departemen**
-1. Ketik nama pada kolom **Nama fungsi/departemen baru**, mis. `Corporate Secretary`.
-2. Klik tombol **+**.
-3. Kode fungsi dibuat otomatis dari nama (huruf kecil, spasi → tanda hubung), mis. `corporate-secretary`, dan akan dipakai **dalam huruf besar** di nomor dokumen (`SOP-CORPORATE-SECRETARY-001`).
+3. Klik **Simpan**. Status awal: **Terbuka**.
+4. Klik **Rincian & CAPA** lalu isi **Akar Masalah (Root Cause)**. Status menjadi *RCA*.
+5. Tambahkan **tindakan** (Korektif / Preventif) dengan deskripsi, **PIC**, dan tenggat. Perbarui status tindakan sampai *Selesai*.
+6. Tambahkan **verifikasi efektivitas**:
+   - metode: tinjauan dokumen, wawancara, observasi, atau sampling;
+   - nyatakan efektif atau tidak;
+   - isi catatan.
+7. **Tutup** temuan setelah verifikasi efektif, atau **Tolak Temuan** bila tidak valid. Penutupan hanya oleh **Compliance & Risk Admin**.
 
-![Gambar 24 — Master Data — form tambah Fungsi/Departemen (kiri) dan tambah Standar (kanan)](images/panduan/21-master-data.png)
-*Gambar 24. Master Data — form tambah Fungsi/Departemen (kiri) dan tambah Standar (kanan)*
+### 5.14 Tinjauan manajemen *(Ratifier / Compliance & Risk Admin)*
 
-> **Tips:** Karena kode diambil dari nama, gunakan nama yang **singkat** dan pastikan ejaannya benar sebelum menyimpan — fungsi yang sudah dibuat belum bisa diubah atau dihapus di versi ini.
+1. Buka **Tinjauan Manajemen** lalu klik **Jadwalkan Rapat**.
+2. Isi **Judul Rapat**, **Tanggal Rapat**, **Pimpinan Rapat**, dan **Peserta**, lalu simpan.
+3. Saat rapat, buka rapat lalu isi notulen:
+   - **Input (9.3.2)**: status tindak lanjut sebelumnya, perubahan internal/eksternal, ringkasan kinerja, kecukupan sumber daya, efektivitas tindakan risiko/peluang, dan peluang perbaikan.
+   - **Output (9.3.3)**: keputusan, kebutuhan sumber daya, dan perubahan sistem.
 
-### 5.8 Menambah Standar
-**Peran:** System Administrator
-**Menu:** Master Data → kartu **Daftar Standar**
+   Klik **Simpan Notulen**. Gunakan panel *Data Terkini* sebagai bahan.
+4. Tambahkan **tindak lanjut** (deskripsi, PIC, tenggat).
+5. Klik **Selesaikan Rapat**. Notulen terkunci sebagai rekaman.
 
-| Kolom | Cara mengisi | Contoh |
-|---|---|---|
-| **Kode** (wajib) | Singkat, tanpa spasi; otomatis dijadikan huruf besar | `ISO50001` |
-| **Nama Standar** (wajib) | Nama lengkap standar/regulasi | `ISO 50001 — Energy Management` |
+### 5.15 Menambah pengguna & mereset password *(System Administrator)*
 
-Klik **+**. Standar baru langsung tersedia sebagai pilihan chip di form dokumen dan filter Register.
+1. Buka **Manajemen Pengguna & Hak Akses** lalu klik **Pengguna Baru**.
+2. Isi kolom berikut:
+   - **Nama**;
+   - **Email**, yang dipakai untuk login dan harus unik;
+   - **Fungsi/Departemen**;
+   - **Peran**: centang satu atau lebih (lihat Bagian 6).
+3. Klik simpan. Jendela **Password Sementara** menampilkan password acak (12 karakter) **satu kali saja**.
+   - Salin password itu dan sampaikan ke pengguna lewat jalur aman.
+   - Pengguna wajib menggantinya saat login pertama.
+4. **Reset password**: klik ikon kunci pada baris pengguna. Password sementara baru dibuat dan kunci akun (jika terkunci) dibuka.
+5. **Nonaktifkan** akun lewat **Ubah**, lalu matikan status Aktif. Cara ini lebih baik daripada menghapus karena riwayat aktivitas tetap utuh.
 
-### 5.9 Mencari & Menyaring Dokumen
-1. Ketik kata di **pencarian topbar** lalu Enter, *atau* buka Register Dokumen.
-2. Kombinasikan filter Status/Fungsi/Jenis/Standar/Klasifikasi. Contoh: semua **SOP** fungsi **HSSE** standar **ISO45001** berstatus **Released**.
-3. Kosongkan filter (pilih *"Semua …"*) untuk melihat seluruh dokumen kembali.
+![Gambar 48 — Formulir Pengguna Baru: nama, email, fungsi, dan peran.](images/panduan/35-form-pengguna.png)
+*Gambar 48. Formulir Pengguna Baru: nama, email, fungsi, dan peran.*
 
-### 5.10 Mengekspor Laporan
-1. Buka **Reporting & KPI**.
-2. Klik **Ekspor CSV**.
-3. File terunduh ke folder *Downloads*. Buka di Excel; jika kolom tidak terpisah, gunakan *Data → From Text/CSV* dengan pemisah koma dan encoding UTF-8.
 
-### 5.11 Memeriksa Jejak Audit
-1. Buka **Audit Trail**.
-2. Ketik nama aktor atau judul dokumen di kotak pencarian, dan/atau pilih jenis **Aksi**.
-3. Gunakan untuk menjawab pertanyaan audit seperti *"Siapa yang merilis SOP-QA-001 dan kapan?"*.
+### 5.16 Master data, logo & penomoran *(System Administrator)*
+
+- **Master Data**: pilih tab **Fungsi & Departemen**, **Standar**, atau **Klausul**. Tambah atau ubah dengan mengisi **Nama** dan kode, lalu simpan.
+- **Pengaturan Perusahaan**: unggah **Logo Halaman Login** dan **Logo Sidebar**.
+- **Pengaturan Penomoran**:
+  1. Ubah **Formula Penomoran**, mis. `{type}/{function}/{year}/{seq}`.
+  2. Atur **Digit Nomor Urut**.
+  3. Periksa **Contoh Hasil**, lalu simpan. Formula baru berlaku untuk dokumen berikutnya; nomor dokumen lama tidak berubah.
+- **Integration & API**:
+  1. Isi pengaturan SMTP agar notifikasi terkirim via email, lalu klik **Kirim Email Uji Ke** untuk mencoba.
+  2. Isi API Key Anthropic untuk mengaktifkan Asisten AI.
 
 ---
 
 ## 6. Matriks Hak Akses per Peran
 
-✔ = dapat dilakukan · 👁 = hanya melihat · – = tidak tampil/tidak berwenang
+Singkatan: **Req** = Requester, **Drf** = Document Drafter, **Rev** = Reviewer, **Apr** = Approver, **DC** = Document Controller, **Rat** = Ratifier, **FH** = Function/Department Head, **CRA** = Compliance & Risk Admin, **SA** = System Administrator, **Aud** = Auditor, **Vw** = Viewer. Satu akun boleh memiliki **lebih dari satu peran**; hak aksesnya adalah gabungan.
 
-| Aksi | Requester | Drafter | Reviewer | Approver | Controller | Ratifier | Func. Head | Compliance Admin | SysAdmin | Auditor | Viewer |
+| Kemampuan | Req | Drf | Rev | Apr | DC | Rat | FH | CRA | SA | Aud | Vw |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Lihat Dashboard, Register, Detail | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Ajukan permintaan (Tracking) | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Draft → Review | – | ✔ | – | – | ✔ | – | – | – | – | – | – |
-| Review → Approval | – | – | ✔ | – | ✔ | – | – | – | – | – | – |
-| Approval → Released | – | – | – | ✔ | ✔ | – | – | – | – | – | – |
-| Released → Obsolete | – | – | – | – | ✔ | ✔ | – | – | – | – | – |
-| Tambah/nonaktifkan pengguna | – | – | – | – | – | – | – | – | ✔ | – | – |
-| Tambah fungsi & standar | 👁 | 👁 | 👁 | 👁 | 👁 | 👁 | 👁 | 👁 | ✔ | 👁 | 👁 |
-| Reporting & Ekspor CSV | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Audit Trail | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Dashboard, Register (dokumen Released), Folder, Knowledge Base, Diskusi | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Ajukan permintaan penyusunan | ✓ | | | | | | | | | | |
+| Buat dokumen & susun draf |  | ✓ | | | ✓ | | | | | | |
+| Dorong Draft → Review | | ✓ | | | ✓ | | | | | | |
+| Dorong Review → Approval | | | ✓ | | ✓ | | | | | | |
+| Dorong Approval → Released | | | | ✓ | ✓ | | | | | | |
+| Dorong Released → Obsolete | | | | | ✓ | ✓ | | | | | |
+| Bekukan / Cabut / Batalkan / Digantikan | | | | | ✓ | | | | ✓ | | |
+| Sahkan proyek penyusunan | | | | | | ✓ | | | | | |
+| Kelola folder & kategori | | | | | ✓ | | | | ✓ | | |
+| Papan Approval | | ✓ | ✓ | ✓ | ✓ | ✓ | | | ✓ | ✓ | |
+| Tracking Penyusunan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | | ✓ | ✓ | |
+| Lihat Records & Retensi | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Daftarkan / kelola rekaman & seri | | | | | ✓ | | | ✓ | | | |
+| Musnahkan / serahkan permanen | | | | | | ✓ | | ✓ | | | |
+| Lihat Legal Register | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Kelola peraturan & evaluasi | | | | | | | | ✓ | | | |
+| Lihat Register Risiko | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Kelola risiko & kontrol | | | | | | | ✓ | ✓ | | | |
+| Compliance Matrix & Reporting (lihat) | | | | | ✓ | | ✓ | ✓ | | ✓ | |
+| Menilai Compliance Matrix | | | | | | | | ✓ | | | |
+| Lihat program audit | | | | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ | |
+| Jadwalkan & laksanakan audit | | | | | | | | ✓ | | ✓ | |
+| Catat temuan & kelola CAPA | | | | | ✓ | | ✓ | ✓ | | ✓ | |
+| Tutup temuan | | | | | | | | ✓ | | | |
+| Lihat Tinjauan Manajemen | ✓ | | | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Kelola Tinjauan Manajemen | | | | | | ✓ | | ✓ | | | |
+| Asisten AI | ✓ | ✓ | | | ✓ | | ✓ | ✓ | | | |
+| Pengguna, Master Data, Pengaturan, Integrasi, System Admin | | | | | | | | | ✓ | | |
+| Audit Trail | | | | | | | | | ✓ | ✓ | |
+| Izin klasifikasi tertinggi | Int | Rst | Rst | Conf | Sec | TS | Rst | Conf | Int | Sec | Int |
 
-> **Catatan versi ini:** Pembatasan hak akses baru diterapkan pada perpindahan status dokumen, Manajemen Pengguna, dan Master Data. Menu lain (Tracking, Dokumen Baru, Reporting, Audit Trail) masih dapat dibuka semua peran. Ikuti **tanggung jawab peran** pada [`08_TASK_INSTRUCTION.md`](08_TASK_INSTRUCTION.md) — misalnya tombol **Pengesahan Dokumen** seharusnya hanya diklik oleh Ratifier, meskipun peran lain secara teknis dapat mengkliknya.
+*Int = Internal, Rst = Restricted, Conf = Confidential, Sec = Secret, TS = Top Secret. Untuk dokumen milik fungsi sendiri, izin naik satu tingkat (maksimal Secret).*
 
 ---
 
 ## 7. Skenario Lengkap: Dari Permintaan sampai Dokumen Resmi
 
-Contoh: fungsi QA membutuhkan **SOP Evaluasi Kepuasan Pelanggan**.
+Contoh: HC membutuhkan **SOP Rekrutmen & Seleksi Karyawan**.
 
-| # | Siapa (peran aktif) | Langkah di aplikasi |
-|---|---|---|
-| 1 | Rangga — *Requester* | Tracking → + Permintaan Baru → isi form (5.1) → **Ajukan Permintaan** → terbit `REQ-2026-00X` |
-| 2 | Rangga — *Drafter* | Buka permintaan → **Kirim Undangan Rapat** → **Mulai Sesi Rapat** |
-| 3 | Rangga — *Drafter* | **+ Sesi Rapat**: anggaran, peserta, centang foto/notulen/TTD → **Simpan Sesi Rapat** |
-| 4 | Rangga — *Drafter* | **Lanjut ke Bukti Notulen** → **Lanjut ke Daftar Hadir & TTD** → **Lanjut ke Finalisasi** |
-| 5 | Rangga — *Drafter* | Isi **Konten Final** → **Finalisasi & Kirim untuk Pengesahan** |
-| 6 | Fajar — *Ratifier* | Buka permintaan → verifikasi kelengkapan → **Pengesahan Dokumen** |
-| 7 | (otomatis) | Dokumen `SOP-QA-00X` terbit di Register: **Released v1.0, Berlaku** |
-| 8 | Dewi — *Document Controller* | Cek metadata di Register; bila kelak sudah digantikan → **Nyatakan Obsolete** |
-
-**Jalur alternatif (tanpa rapat):** Drafter membuat dokumen via Register → + Dokumen Baru (Draft) → Drafter majukan ke Review → Reviewer ke Approval → Approver ke Released.
+| # | Siapa | Menu | Langkah |
+|---|---|---|---|
+| 1 | Maya (Requester, HC) | Tracking Penyusunan → **Permintaan Baru** | Isi judul, jenis SOP, fungsi HC, klasifikasi Internal, dan alasan. Nomor REQ-2026-001 terbit. |
+| 2 | Dewi (Document Controller) | Detail proyek → **Tugaskan ke…** | Menugaskan Budi sebagai penyusun. Budi mendapat notifikasi. |
+| 3 | Budi (Drafter) | Detail proyek → **Undangan Rapat** | Menjadwalkan rapat pembahasan 15 Des, 09.00, Ruang Rapat Lt. 3. |
+| 4 | Budi | Rapat → **Tandai Sudah Dilaksanakan** | Mengisi anggaran, foto, notulen, serta daftar hadir dan tanda tangan peserta. |
+| 5 | Budi | **Finalisasi Dokumen** | Mengunggah PDF final dan ringkasan isi. |
+| 6 | Hendra (Ratifier) | **Sahkan Dokumen** | Dokumen masuk Register sebagai **SOP-HC-001**, Released Rev 0, berlaku hari ini, tinjau ulang +1 tahun. |
+| 7 | Semua karyawan | Register / Knowledge Base | Membaca SOP. Tombol **Lihat** menampilkan salinan berwatermark. |
+| 8 | Agus (Auditor) | Audit Internal → checklist | Memeriksa penerapan SOP; bila ada ketidaksesuaian, klik **Jadikan temuan**. |
+| 9 | Sari (Compliance Admin) | Temuan & CAPA → Compliance Matrix | Memantau CAPA sampai ditutup dan menilai klausul ISO 9001 7.1.2 sebagai *Compliant*. |
+| 10 | Dewi (DC), setahun kemudian | Dashboard → *Tinjauan ≤30 Hari* | Meninjau ulang. Bila diganti versi baru, gunakan **Tandai Digantikan**. |
 
 ---
 
-## 8. Batasan Versi Saat Ini & Tips
+## 8. Tips, Aturan Penting & Batasan
 
-| Batasan | Dampak | Saran |
-|---|---|---|
-| **Belum ada fitur edit/hapus** dokumen, permintaan, fungsi, atau standar | Salah ketik tidak bisa diperbaiki dari aplikasi | Periksa kembali isian sebelum klik Simpan |
-| **Status hanya bisa maju**, belum ada tombol *Tolak/Kembalikan ke Draft* | Dokumen yang ditolak tidak bisa dikembalikan | Diskusikan catatan perbaikan **sebelum** memajukan status |
-| **Tahap Tracking hanya bisa maju** | Tidak bisa kembali ke tahap sebelumnya | Pastikan seluruh rapat tercatat sebelum menekan Lanjut |
-| Konten dokumen yang dibuat via *Dokumen Baru* belum bisa diisi | Dokumen tampil "Belum ada konten." | Gunakan jalur Tracking jika konten perlu disimpan di sistem |
-| Belum ada unggah berkas (Word/PDF), foto, atau notulen | Bukti rapat hanya berupa centang | Simpan berkas asli di repositori resmi organisasi |
-| Tanggal Review & Kedaluwarsa belum bisa diinput | Kolom tampil "—" | Catat jadwal review di luar sistem sementara |
-| Login masih password bersama + pilih peran manual | Belum ada akun per orang | Selalu pilih **nama Anda sendiri** agar Audit Trail akurat |
-| Belum untuk data sangat rahasia | Belum ada enkripsi/watermark | Jangan unggah isi dokumen `secret`/`top_secret` yang sebenarnya |
-
-**Tips umum**
-- Gunakan judul yang konsisten: `[Jenis] [Topik]` — mis. *SOP Pengendalian Dokumen*.
-- Isi **Kata Kunci** dengan istilah yang biasa dicari rekan kerja (sinonim, singkatan).
-- Pilih **semua standar** yang relevan — satu dokumen boleh memenuhi beberapa standar sekaligus (mis. ISO9001 + ISO14001 + ISO45001 untuk prosedur terintegrasi).
-- Cek **lonceng notifikasi** setiap hari untuk dokumen yang menunggu tindakan Anda.
+1. **Menu abu-abu adalah hal normal.** Menu itu di luar hak akses peran Anda. Bila Anda membutuhkannya, minta System Administrator menambah peran pada akun Anda.
+2. **Dokumen tidak muncul di daftar?** Kemungkinan klasifikasinya di atas izin Anda (lihat 3.3), atau dokumen masih Draft/Review milik orang lain.
+3. **Rilis wajib PDF.** Konversikan Word/Excel ke PDF sebelum mengunggah berkas utama.
+4. **Unduhan berkas asli** hanya untuk Document Controller. Pengguna lain memakai **Lihat**, yang menampilkan salinan bertanda air *UNCONTROLLED COPY* (termasuk saat dicetak).
+5. **Semua tindakan tercatat** di Audit Trail dan tidak bisa dihapus. Isilah alasan dengan jelas.
+6. **Hapus vs batalkan:** hanya Draft yang bisa dihapus. Dokumen yang sudah berjalan dibatalkan atau dicabut.
+7. **Asisten AI** baru aktif setelah admin mengisi API Key. **Notifikasi email** baru terkirim setelah SMTP dikonfigurasi; notifikasi di aplikasi (lonceng) tetap berjalan tanpa itu.
+8. **Pencarian** belum membaca teks di dalam PDF. Isi judul, kata kunci, dan ringkasan dokumen dengan baik agar mudah ditemukan.
+9. Ukuran berkas maksimal **25 MB** per unggahan.
+10. Jangan berbagi akun. Setiap tindakan tercatat atas nama pemilik akun.
 
 ---
 
 ## 9. Tanya Jawab (FAQ)
 
-**T: Tombol "Majukan ke …" tidak bisa diklik.**
-J: Peran aktif Anda tidak berwenang untuk status tersebut. Klik nama Anda di kanan atas → pilih peran yang sesuai (lihat tabel 5.3). Jika peran itu tidak ada di daftar, minta System Administrator menambahkannya.
+**T: Di mana alamat aplikasinya, dan apa user/password-nya?**
+J: Alamatnya **https://edmsv2.semestateknologiutama.com**. Tidak ada user/password bersama. Minta akun ke System Administrator; Anda akan menerima email login dan password sementara yang wajib diganti saat login pertama.
 
-**T: Tombol "Lanjut ke …" di Tracking abu-abu.**
-J: Syarat tahap belum terpenuhi. Tahap Rapat butuh minimal 1 sesi; Bukti Notulen butuh sesi dengan *Bukti notulen* dicentang; Daftar Hadir butuh sesi dengan *Tanda tangan kehadiran lengkap* dicentang.
+**T: Saya lupa password.**
+J: Hubungi System Administrator untuk **Reset password**. Anda akan mendapat password sementara baru.
 
-**T: Kenapa saya tidak bisa mengetik nomor dokumen sendiri?**
-J: Nomor dibuat otomatis untuk mencegah duplikasi dan menjaga konsistensi format `JENIS-FUNGSI-NNN`.
+**T: Akun saya terkunci.**
+J: Setelah 5 kali salah password, akun terkunci 15 menit. Tunggu, atau minta admin mereset password (reset juga membuka kunci).
 
-**T: Nama saya tidak ada di pilihan pengguna.**
-J: Akun Anda belum dibuat atau berstatus Nonaktif. Hubungi System Administrator.
+**T: Tombol "Dorong ke …" tidak muncul.**
+J: Peran Anda tidak berwenang untuk tahap tersebut (lihat 3.1). Contohnya, hanya Reviewer atau Document Controller yang bisa mendorong dari Review.
 
-**T: Form tidak mau tersimpan.**
-J: Ada kolom wajib yang kosong (Judul; Alasan Kebutuhan pada permintaan; Nama & Email pada pengguna; Kode & Nama pada standar). Untuk pengguna, minimal satu peran harus dipilih.
+**T: Muncul pesan "Dokumen terkontrol wajib berformat PDF sebelum bisa dirilis".**
+J: Berkas utama masih Word/Excel. Unggah versi PDF sebagai berkas utama, lalu ulangi.
 
-**T: Muncul pesan "Tidak dapat menghubungi server" atau "Gagal menyimpan perubahan".**
-J: Periksa koneksi internet, lalu muat ulang halaman. Jika berlanjut, hubungi admin/IT (lihat [`09_RUNBOOK.md`](09_RUNBOOK.md)).
+**T: Bagaimana cara merevisi dokumen yang sudah Released?**
+J: Hubungi Document Controller. Dokumen Released hanya bisa diubah oleh Document Controller. Untuk versi baru yang menggantikan, buat dokumen baru lalu tandai dokumen lama **Digantikan** dengan kode penggantinya.
 
-**T: Apakah data saya tersimpan jika browser ditutup?**
-J: Ya. Data dokumen, pengguna, tracking, dan audit disimpan di database server dan dapat dilihat oleh semua pengguna. Hanya pilihan "pengguna & peran aktif" yang disimpan di browser masing-masing.
+**T: Apa beda Register Dokumen dan Tracking Penyusunan?**
+J: **Register** adalah daftar induk dokumen terkontrol. **Tracking Penyusunan** adalah jejak proses pembuatan dokumen baru (rapat, notulen, tanda tangan) sampai disahkan. Setelah disahkan, dokumen otomatis masuk Register.
 
-**T: Bagaimana mengetahui siapa yang mengubah status dokumen?**
-J: Buka **Audit Trail** dan cari judul dokumen, atau lihat **Riwayat Revisi** di Detail Dokumen (kolom editor & tanggal).
+**T: Apa beda Records (rekaman) dan Dokumen?**
+J: **Dokumen** adalah aturan yang dipakai berulang (kebijakan, SOP). **Rekaman** adalah bukti kegiatan yang sudah terjadi (checklist inspeksi, laporan audit), dengan masa simpan (retensi) tertentu.
+
+**T: Layar menampilkan "Lisensi tidak aktif".**
+J: Lisensi aplikasi perlu diperpanjang oleh penyedia layanan. Hubungi administrator. Data Anda tetap aman.
